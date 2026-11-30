@@ -4551,28 +4551,6 @@ if (FX) {
   }
 }
 
-
-
-
-
-let adLift = -1;
-const keepAdLift = () => {
-  const box = document.getElementById('fixed_container_bottom');
-  let lift = 0;
-  if (box) {
-    for (const n of box.children) {
-      const r = n.getBoundingClientRect();
-      if (r.height > 0 && r.width > 0 && r.top < innerHeight && getComputedStyle(n).visibility !== 'hidden') lift = Math.max(lift, innerHeight - r.top);
-    }
-  }
-  lift = Math.min(Math.ceil(lift), Math.round(innerHeight / 2));
-  if (lift === adLift) return;
-  adLift = lift;
-  document.documentElement.style.setProperty('--lw-ad-bottom', lift + 'px');
-};
-keepAdLift();
-setInterval(keepAdLift, 1000);
-
 const addPeer = (card) => {
   if (!card || typeof card.id !== 'string' || (me && card.id === me.id)) return;
   const known = peers.get(card.id);
