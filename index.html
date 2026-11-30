@@ -29,10 +29,10 @@
 <link rel="fluid-icon" type="image/png" href="/images/android-chrome-192x192.png">
 <meta name="twitter:image" content="https://snapdrop.net/images/twitter-stream.jpg">
 <meta property="og:image" content="https://snapdrop.net/images/twitter-stream.jpg">
-<link rel="stylesheet" type="text/css" href="styles.css?v=7efa4545fa">
+<link rel="stylesheet" type="text/css" href="/styles.css?v=c906b96e67">
 <link rel="stylesheet" type="text/css" href="/css/style.css?v=02f85814f4">
-<link rel="stylesheet" href="/css/lw_p2p.css?v=fdb9480552">
-<link rel="stylesheet" href="/css/lw_skin.css?v=426d7c9329">
+<link rel="stylesheet" href="/css/lw_p2p.css?v=cfa55fa932">
+<link rel="stylesheet" href="/css/lw_skin.css?v=4669131c95">
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lwTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
 <script src="/js/lw_theme.js?v=ea6e53a0f0" defer></script>
 <script>
@@ -171,7 +171,7 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
  
-<script src="/js/jquery-3.7.1.min.js?v=fc9a93dd24"></script> 
+<script defer src="/js/jquery-3.7.1.min.js?v=fc9a93dd24"></script><script defer src="/scripts/network.js?v=f069cb0c5c"></script> 
 <script src="/js/lw_upload.js?v=cc8298079a" type="module"></script> 
 <script src="/js/scripts.js?v=ea0acbe3e2" type="module"></script>
 <script src="/js/lw_p2p.js?v=f46609b0b9" type="module"></script>
@@ -179,15 +179,7 @@ if ('serviceWorker' in navigator) {
 	
 	<div class="lw-lp-slot" data-lw-lang-slot></div>
 	<button type="button" class="lw-theme" data-lw-theme aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="lw-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="lw-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <a href="#" id="notification" class="icon-button" title="Enable Notifications" hidden>
-  <svg class="icon">
-    <use xlink:href="#notifications" />
-  </svg>
-  </a> <a href="#" id="install" class="icon-button" title="Install Snapdrop" hidden>
-  <svg class="icon">
-    <use xlink:href="#homescreen" />
-  </svg>
-  </a> 
+
 	
 	<div class="logo">
 		<img draggable="false" alt="Snapdrop Logo" src="/img/snapdrop_by_lw.svg">
@@ -239,7 +231,7 @@ if ('serviceWorker' in navigator) {
             padding: 2.5rem 1rem 3.5rem; }
   .lw-seo-inner { max-width: 44rem; margin: 0 auto; font-size: 15px; line-height: 1.65; text-align: start; }
   .lw-seo section { margin-bottom: 2.25rem; }
-  .lw-seo h2 { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 .6rem; line-height: 1.3; }
+  .lw-seo h1, .lw-seo h2 { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 .6rem; line-height: 1.3; }
   .lw-seo h3 { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin: 1.15rem 0 .3rem; }
   .lw-seo p { margin: 0 0 .7rem; }
   .lw-seo ol, .lw-seo ul { margin: 0 0 .7rem; padding-left: 1.25rem; }
@@ -247,8 +239,9 @@ if ('serviceWorker' in navigator) {
   .lw-seo ul { list-style: disc; }
   .lw-seo li { margin-bottom: .35rem; }
   .lw-seo a { color: var(--primary-color, #4285f4); text-decoration: underline; }
-  .lw-seo-inner > h2 { margin-top: 2.25rem; }
-  .lw-seo-inner > h2:first-child { margin-top: 0; }
+  .lw-seo-inner > h1, .lw-seo-inner > h2 { margin-top: 2.25rem; }
+  .lw-seo h1 { letter-spacing: -.012em; }
+  .lw-seo-inner > :first-child { margin-top: 0; }
   .lw-seo table { border-collapse: collapse; width: 100%; margin: 0 0 .9rem; font-size: 14px; }
   .lw-seo th, .lw-seo td { border: 1px solid #e3e3e3; padding: .45rem .6rem; text-align: start; vertical-align: top; }
   .lw-seo th { background: #f3f3f3; font-weight: 600; }
@@ -257,7 +250,7 @@ if ('serviceWorker' in navigator) {
 </style>
 <div class="lw-seo">
  <div class="lw-seo-inner">
-  <h2>Send files to a nearby device, straight from your browser</h2>
+  <h1>Send files to a nearby device, straight from your browser</h1>
   <p>
     Snapdrop moves files from one device to another without an app, a cable or an account. Open
     the page on your phone and your computer: when both are on the same Wi-Fi they show up on each
@@ -392,6 +385,9 @@ if ('serviceWorker' in navigator) {
   "@type": "FAQPage",
   "@id": "https://snapdrop.net/#faq",
   "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://snapdrop.net/#website"
+  },
   "mainEntity": [
     {
       "@type": "Question",
@@ -485,75 +481,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
-<x-dialog id="receiveDialog">
-  <x-background class="full center">
-    <x-paper shadow="2">
-      <h3>File Received</h3>
-      <div class="font-subheading" id="fileName">Filename</div>
-      <div class="font-body2" id="fileSize"></div>
-      <div class='preview' style="visibility: hidden;"> <img id='img-preview' src="" alt=""> </div>
-      <div class="row">
-        <label for="autoDownload" class="grow">Ask to save each file before downloading</label>
-        <input type="checkbox" id="autoDownload" checked="">
-      </div>
-      <div class="row-reverse"> <a class="button" close id="download" title="Download File" autofocus>Save</a>
-        <button class="button" close>Ignore</button>
-      </div>
-    </x-paper>
-  </x-background>
-</x-dialog>
-<x-dialog id="sendTextDialog">
-  <form action="#">
-    <x-background class="full center">
-      <x-paper shadow="2">
-        <h3>Send a Message</h3>
-        <div id="textInput" class="textarea" role="textbox" placeholder="Send a message" autocomplete="off" autofocus contenteditable></div>
-        <div class="row-reverse">
-          <button class="button" type="submit" close>Send</button>
-          <a class="button" close>Cancel</a> </div>
-      </x-paper>
-    </x-background>
-  </form>
-</x-dialog>
-<x-dialog id="receiveTextDialog">
-  <x-background class="full center">
-    <x-paper shadow="2">
-      <h3>Message Received</h3>
-      <div class="font-subheading" id="text"></div>
-      <div class="row-reverse">
-        <button class="button" id="copy" close autofocus>Copy</button>
-        <button class="button" close>Close</button>
-      </div>
-    </x-paper>
-  </x-background>
-</x-dialog>
-<div class="toast-container full center">
-  <x-toast class="row" shadow="1" id="toast">File Transfer Completed</x-toast>
-</div>
-<x-about id="about" class="full center column">
-  <section class="center column fade-in">
-    <header class="row-reverse"> <a aria-label="Close" href="#" class="close icon-button">
-      <svg class="icon">
-        <use xlink:href="#close" />
-      </svg>
-      </a> </header>
-    <svg class="icon logo">
-      <use xlink:href="#wifi-tethering" />
-    </svg>
-    <h1>Snapdrop</h1>
-    <div class="font-subheading">The easiest way to transfer files across devices</div>
-    <div class="row"> <a class="icon-button" target="_blank" href="https://x.com/limewire" title="Snapdrop on Twitter" rel="noreferrer">
-      <svg class="icon">
-        <use xlink:href="#twitter" />
-      </svg>
-      </a> <a class="icon-button" target="_blank" href="https://limewire.com/?utm_source=snapdrop.net&amp;utm_medium=satellite&amp;utm_content=faq&amp;utm_campaign=home&amp;referrer=tlza455s3j" title="Frequently asked questions" rel="noreferrer noopener">
-      <svg class="icon">
-        <use xlink:href="#help-outline" />
-      </svg>
-      </a> </div>
-  </section>
-  <x-background></x-background>
-</x-about>
 <svg style="display: none;">
   <symbol id=wifi-tethering viewBox="0 0 24 24">
     <path d="M12 11c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 2c0-3.31-2.69-6-6-6s-6 2.69-6 6c0 2.22 1.21 4.15 3 5.19l1-1.74c-1.19-.7-2-1.97-2-3.45 0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.48-.81 2.75-2 3.45l1 1.74c1.79-1.04 3-2.97 3-5.19zM12 3C6.48 3 2 7.48 2 13c0 3.7 2.01 6.92 4.99 8.65l1-1.73C5.61 18.53 4 15.96 4 13c0-4.42 3.58-8 8-8s8 3.58 8 8c0 2.96-1.61 5.53-4 6.92l1 1.73c2.99-1.73 5-4.95 5-8.65 0-5.52-4.48-10-10-10z"></path>
@@ -595,12 +522,7 @@ if ('serviceWorker' in navigator) {
     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z" />
   </symbol>
 </svg>
-<script src="scripts/network.js?v=f069cb0c5c"></script>
 
-<audio id="blop" preload="auto">
-  <source src="sounds/blop.mp3" type="audio/mpeg">
-  <source src="sounds/blop.ogg" type="audio/ogg">
-</audio>
 
 <noscript>
 <x-noscript class="full center column">

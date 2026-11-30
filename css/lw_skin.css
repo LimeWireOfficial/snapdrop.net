@@ -211,7 +211,7 @@ html[data-theme="dark"] .lw-end { border-color: rgba(255, 255, 255, .08); color:
 html[data-theme="dark"] body .lw-seo .lw-end a { color: inherit; }
 
 
-.lw-p2p-hint, .lw-p2p-me, .lw-p2p-legal, .lw-p2p-alt-text, .lw-seo h2, .lw-seo h3, .font-subheading { text-wrap: balance; }
+.lw-p2p-hint, .lw-p2p-me, .lw-p2p-legal, .lw-p2p-alt-text, .lw-seo h1, .lw-seo h2, .lw-seo h3, .font-subheading { text-wrap: balance; }
 .lw-seo p, .lw-seo li { text-wrap: pretty; }
 
 
