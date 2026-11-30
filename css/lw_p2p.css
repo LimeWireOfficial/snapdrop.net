@@ -156,6 +156,7 @@
 	background: #3367d6;
 	color: #fff;
 }
+a.lw-p2p-btn { display: inline-block; text-decoration: none; text-align: center; }
 .lw-p2p-pairbtn {
 	background: #fff;
 	color: #3367d6;

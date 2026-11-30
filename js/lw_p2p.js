@@ -15,6 +15,8 @@
 
 
 
+
+
  
 const LW_P2P_I18N = {
   "en": {
@@ -119,7 +121,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Report abuse",
     "peer_away": "{name} dropped off. Waiting for it to come back…",
     "peer_away_tip": "Usually its screen locked or the page went to the background. Open this page on {name} again and the transfer goes on by itself.",
-    "reconnecting": "The connection to {name} dropped. Reconnecting to continue where it stopped…"
+    "reconnecting": "The connection to {name} dropped. Reconnecting to continue where it stopped…",
+    "link_got_title": "{name} sent you the files as a link",
+    "link_open": "Open the files",
+    "link_sent": "The link is on {name} too: open it there with one tap.",
+    "link_not_sent": "{name} is offline, so the link is only here. Open it and share it from LimeWire.",
+    "fail_connect_link": "Or send them as a link: it appears on {name} by itself, nothing to type."
   },
   "ar": {
     "nearby": "الأجهزة القريبة",
@@ -223,7 +230,12 @@ const LW_P2P_I18N = {
     "report_abuse": "الإبلاغ عن إساءة",
     "peer_away": "انقطع اتصال {name}. ننتظر عودته…",
     "peer_away_tip": "غالبًا قُفلت شاشته أو انتقلت الصفحة إلى الخلفية. افتح هذه الصفحة على {name} مجددًا وسيستمر النقل تلقائيًا.",
-    "reconnecting": "انقطع الاتصال بـ {name}. نعيد الاتصال لنكمل من حيث توقف…"
+    "reconnecting": "انقطع الاتصال بـ {name}. نعيد الاتصال لنكمل من حيث توقف…",
+    "link_got_title": "أرسل لك {name} الملفات كرابط",
+    "link_open": "افتح الملفات",
+    "link_sent": "الرابط موجود على {name} أيضًا: افتحه هناك بنقرة واحدة.",
+    "link_not_sent": "{name} غير متصل، لذا الرابط هنا فقط. افتحه وشاركه من LimeWire.",
+    "fail_connect_link": "أو أرسلها كرابط: سيظهر على {name} تلقائيًا، دون كتابة أي شيء."
   },
   "bn": {
     "nearby": "কাছের ডিভাইস",
@@ -327,7 +339,12 @@ const LW_P2P_I18N = {
     "report_abuse": "অপব্যবহারের অভিযোগ",
     "peer_away": "{name} সংযোগ হারিয়েছে। ফিরে আসার অপেক্ষা করছি…",
     "peer_away_tip": "সাধারণত এর স্ক্রিন লক হয়ে গেছে বা পেজটি পটভূমিতে চলে গেছে। {name}-এ এই পেজটি আবার খুলুন, স্থানান্তর নিজে থেকেই চলবে।",
-    "reconnecting": "{name}-এর সাথে সংযোগ বিচ্ছিন্ন হয়েছে। যেখানে থেমেছিল সেখান থেকে চালিয়ে যেতে আবার সংযোগ করা হচ্ছে…"
+    "reconnecting": "{name}-এর সাথে সংযোগ বিচ্ছিন্ন হয়েছে। যেখানে থেমেছিল সেখান থেকে চালিয়ে যেতে আবার সংযোগ করা হচ্ছে…",
+    "link_got_title": "{name} আপনাকে ফাইলগুলো লিঙ্ক হিসেবে পাঠিয়েছে",
+    "link_open": "ফাইলগুলো খুলুন",
+    "link_sent": "লিঙ্কটি {name}-এও আছে: সেখানে এক ট্যাপে খুলুন।",
+    "link_not_sent": "{name} অফলাইনে, তাই লিঙ্কটি শুধু এখানে আছে। এটি খুলে LimeWire থেকে শেয়ার করুন।",
+    "fail_connect_link": "অথবা লিঙ্ক হিসেবে পাঠান: এটি নিজে থেকেই {name}-এ দেখা যাবে, কিছু টাইপ করতে হবে না।"
   },
   "de": {
     "nearby": "Geräte in der Nähe",
@@ -431,7 +448,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Missbrauch melden",
     "peer_away": "{name} ist nicht mehr verbunden. Wir warten, bis es zurück ist…",
     "peer_away_tip": "Meist wurde der Bildschirm gesperrt oder die Seite ging in den Hintergrund. Öffne diese Seite auf {name} wieder, dann geht die Übertragung von selbst weiter.",
-    "reconnecting": "Die Verbindung zu {name} ist abgebrochen. Neu verbinden, um dort weiterzumachen, wo es stoppte…"
+    "reconnecting": "Die Verbindung zu {name} ist abgebrochen. Neu verbinden, um dort weiterzumachen, wo es stoppte…",
+    "link_got_title": "{name} hat dir die Dateien als Link geschickt",
+    "link_open": "Dateien öffnen",
+    "link_sent": "Der Link ist auch auf {name}: dort mit einem Tippen öffnen.",
+    "link_not_sent": "{name} ist offline, deshalb ist der Link nur hier. Öffne ihn und teile ihn über LimeWire.",
+    "fail_connect_link": "Oder als Link senden: Er erscheint von selbst auf {name}, ohne etwas abzutippen."
   },
   "es": {
     "nearby": "Dispositivos cercanos",
@@ -535,7 +557,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Denunciar abuso",
     "peer_away": "{name} se desconectó. Esperando a que vuelva…",
     "peer_away_tip": "Normalmente se bloqueó la pantalla o la página pasó a segundo plano. Vuelve a abrir esta página en {name} y la transferencia seguirá sola.",
-    "reconnecting": "Se perdió la conexión con {name}. Reconectando para seguir donde se detuvo…"
+    "reconnecting": "Se perdió la conexión con {name}. Reconectando para seguir donde se detuvo…",
+    "link_got_title": "{name} te envió los archivos como enlace",
+    "link_open": "Abrir los archivos",
+    "link_sent": "El enlace también está en {name}: ábrelo allí con un toque.",
+    "link_not_sent": "{name} no está conectado, así que el enlace solo está aquí. Ábrelo y compártelo desde LimeWire.",
+    "fail_connect_link": "O envíalos como enlace: aparece solo en {name}, sin escribir nada."
   },
   "fr": {
     "nearby": "Appareils à proximité",
@@ -639,7 +666,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Signaler un abus",
     "peer_away": "{name} s’est déconnecté. En attente de son retour…",
     "peer_away_tip": "Le plus souvent, l’écran s’est verrouillé ou la page est passée en arrière-plan. Rouvrez cette page sur {name} et le transfert reprendra tout seul.",
-    "reconnecting": "La connexion avec {name} a été coupée. Reconnexion pour reprendre là où il s’est arrêté…"
+    "reconnecting": "La connexion avec {name} a été coupée. Reconnexion pour reprendre là où il s’est arrêté…",
+    "link_got_title": "{name} vous a envoyé les fichiers sous forme de lien",
+    "link_open": "Ouvrir les fichiers",
+    "link_sent": "Le lien est aussi sur {name} : ouvrez-le là-bas d'un seul geste.",
+    "link_not_sent": "{name} est hors ligne, le lien n'est donc qu'ici. Ouvrez-le et partagez-le depuis LimeWire.",
+    "fail_connect_link": "Ou envoyez-les sous forme de lien : il apparaît tout seul sur {name}, rien à saisir."
   },
   "id": {
     "nearby": "Perangkat terdekat",
@@ -743,7 +775,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Laporkan penyalahgunaan",
     "peer_away": "{name} terputus. Menunggu perangkat kembali…",
     "peer_away_tip": "Biasanya layarnya terkunci atau halaman berpindah ke latar belakang. Buka lagi halaman ini di {name} dan transfer akan berlanjut sendiri.",
-    "reconnecting": "Koneksi ke {name} terputus. Menyambung ulang untuk melanjutkan dari titik terakhir…"
+    "reconnecting": "Koneksi ke {name} terputus. Menyambung ulang untuk melanjutkan dari titik terakhir…",
+    "link_got_title": "{name} mengirim file kepada Anda sebagai tautan",
+    "link_open": "Buka file",
+    "link_sent": "Tautan juga ada di {name}: buka di sana dengan sekali ketuk.",
+    "link_not_sent": "{name} sedang offline, jadi tautan hanya ada di sini. Buka dan bagikan dari LimeWire.",
+    "fail_connect_link": "Atau kirim sebagai tautan: tautan muncul sendiri di {name}, tanpa perlu mengetik."
   },
   "it": {
     "nearby": "Dispositivi vicini",
@@ -847,7 +884,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Segnala un abuso",
     "peer_away": "{name} si è disconnesso. In attesa che torni…",
     "peer_away_tip": "Di solito lo schermo si è bloccato o la pagina è passata in background. Riapri questa pagina su {name} e il trasferimento riprende da solo.",
-    "reconnecting": "La connessione con {name} si è interrotta. Riconnessione per riprendere da dove si era fermato…"
+    "reconnecting": "La connessione con {name} si è interrotta. Riconnessione per riprendere da dove si era fermato…",
+    "link_got_title": "{name} ti ha inviato i file come link",
+    "link_open": "Apri i file",
+    "link_sent": "Il link è anche su {name}: aprilo lì con un tocco.",
+    "link_not_sent": "{name} è offline, quindi il link è solo qui. Aprilo e condividilo da LimeWire.",
+    "fail_connect_link": "Oppure inviali come link: compare da solo su {name}, senza digitare nulla."
   },
   "ja": {
     "nearby": "近くの端末",
@@ -951,7 +993,12 @@ const LW_P2P_I18N = {
     "report_abuse": "不正利用を報告",
     "peer_away": "{name} の接続が切れました。戻るのを待っています…",
     "peer_away_tip": "多くの場合、画面がロックされたかページがバックグラウンドに移りました。{name} でこのページをもう一度開くと、転送は自動で続きます。",
-    "reconnecting": "{name} との接続が切れました。止まったところから続けるため再接続しています…"
+    "reconnecting": "{name} との接続が切れました。止まったところから続けるため再接続しています…",
+    "link_got_title": "{name} からファイルがリンクで届きました",
+    "link_open": "ファイルを開く",
+    "link_sent": "リンクは {name} にも届いています。そちらでタップするだけで開けます。",
+    "link_not_sent": "{name} がオフラインのため、リンクはこの端末にだけあります。開いて LimeWire から共有してください。",
+    "fail_connect_link": "またはリンクで送信：{name} に自動で表示され、入力は不要です。"
   },
   "pt": {
     "nearby": "Dispositivos próximos",
@@ -1055,7 +1102,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Denunciar abuso",
     "peer_away": "{name} se desconectou. Aguardando que volte…",
     "peer_away_tip": "Normalmente a tela bloqueou ou a página foi para segundo plano. Abra esta página de novo em {name} e a transferência continua sozinha.",
-    "reconnecting": "A conexão com {name} caiu. Reconectando para continuar de onde parou…"
+    "reconnecting": "A conexão com {name} caiu. Reconectando para continuar de onde parou…",
+    "link_got_title": "{name} enviou os arquivos como link",
+    "link_open": "Abrir os arquivos",
+    "link_sent": "O link também está em {name}: abra lá com um toque.",
+    "link_not_sent": "{name} está offline, então o link está só aqui. Abra e compartilhe pelo LimeWire.",
+    "fail_connect_link": "Ou envie como link: ele aparece sozinho em {name}, sem digitar nada."
   },
   "th": {
     "nearby": "อุปกรณ์ใกล้ตัว",
@@ -1159,7 +1211,12 @@ const LW_P2P_I18N = {
     "report_abuse": "รายงานการละเมิด",
     "peer_away": "{name} หลุดการเชื่อมต่อ กำลังรอให้กลับมา…",
     "peer_away_tip": "ส่วนใหญ่เป็นเพราะหน้าจอล็อกหรือหน้าเว็บไปอยู่เบื้องหลัง เปิดหน้านี้บน {name} อีกครั้ง แล้วการส่งจะดำเนินต่อเอง",
-    "reconnecting": "การเชื่อมต่อกับ {name} หลุด กำลังเชื่อมต่อใหม่เพื่อส่งต่อจากจุดที่หยุด…"
+    "reconnecting": "การเชื่อมต่อกับ {name} หลุด กำลังเชื่อมต่อใหม่เพื่อส่งต่อจากจุดที่หยุด…",
+    "link_got_title": "{name} ส่งไฟล์ให้คุณเป็นลิงก์",
+    "link_open": "เปิดไฟล์",
+    "link_sent": "ลิงก์อยู่บน {name} ด้วย: แตะครั้งเดียวเพื่อเปิดที่นั่น",
+    "link_not_sent": "{name} ออฟไลน์อยู่ ลิงก์จึงอยู่ที่นี่เท่านั้น เปิดแล้วแชร์จาก LimeWire",
+    "fail_connect_link": "หรือส่งเป็นลิงก์: ลิงก์จะขึ้นบน {name} เอง ไม่ต้องพิมพ์อะไร"
   },
   "tr": {
     "nearby": "Yakındaki cihazlar",
@@ -1263,7 +1320,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Kötüye kullanımı bildirin",
     "peer_away": "{name} bağlantısı koptu. Geri gelmesi bekleniyor…",
     "peer_away_tip": "Genellikle ekranı kilitlenmiş ya da sayfa arka plana geçmiştir. Bu sayfayı {name} üzerinde yeniden açın, aktarım kendiliğinden sürer.",
-    "reconnecting": "{name} ile bağlantı koptu. Kaldığı yerden devam etmek için yeniden bağlanılıyor…"
+    "reconnecting": "{name} ile bağlantı koptu. Kaldığı yerden devam etmek için yeniden bağlanılıyor…",
+    "link_got_title": "{name} dosyaları size bağlantı olarak gönderdi",
+    "link_open": "Dosyaları aç",
+    "link_sent": "Bağlantı {name} üzerinde de var: orada tek dokunuşla açın.",
+    "link_not_sent": "{name} çevrimdışı, bu yüzden bağlantı yalnızca burada. Açın ve LimeWire'dan paylaşın.",
+    "fail_connect_link": "Ya da bağlantı olarak gönderin: {name} üzerinde kendiliğinden görünür, hiçbir şey yazmanız gerekmez."
   },
   "vi": {
     "nearby": "Thiết bị lân cận",
@@ -1367,7 +1429,12 @@ const LW_P2P_I18N = {
     "report_abuse": "Báo cáo lạm dụng",
     "peer_away": "{name} đã mất kết nối. Đang chờ thiết bị quay lại…",
     "peer_away_tip": "Thường là màn hình đã khóa hoặc trang chuyển xuống nền. Mở lại trang này trên {name}, quá trình gửi sẽ tự tiếp tục.",
-    "reconnecting": "Kết nối với {name} bị ngắt. Đang kết nối lại để tiếp tục từ chỗ đã dừng…"
+    "reconnecting": "Kết nối với {name} bị ngắt. Đang kết nối lại để tiếp tục từ chỗ đã dừng…",
+    "link_got_title": "{name} đã gửi tệp cho bạn dưới dạng liên kết",
+    "link_open": "Mở tệp",
+    "link_sent": "Liên kết cũng đã có trên {name}: chạm một lần để mở ở đó.",
+    "link_not_sent": "{name} đang ngoại tuyến nên liên kết chỉ có ở đây. Hãy mở và chia sẻ từ LimeWire.",
+    "fail_connect_link": "Hoặc gửi dưới dạng liên kết: liên kết tự hiện trên {name}, không cần gõ gì."
   },
   "zh": {
     "nearby": "附近的设备",
@@ -1471,7 +1538,12 @@ const LW_P2P_I18N = {
     "report_abuse": "举报滥用",
     "peer_away": "{name} 已断开连接，正在等待它回来…",
     "peer_away_tip": "通常是屏幕锁定或页面转到了后台。在 {name} 上重新打开此页面，传输会自动继续。",
-    "reconnecting": "与 {name} 的连接已中断，正在重新连接并从中断处继续…"
+    "reconnecting": "与 {name} 的连接已中断，正在重新连接并从中断处继续…",
+    "link_got_title": "{name} 以链接形式向你发送了文件",
+    "link_open": "打开文件",
+    "link_sent": "链接也已发到 {name}：在那里点一下即可打开。",
+    "link_not_sent": "{name} 已离线，链接只在这里。请打开它并从 LimeWire 分享。",
+    "fail_connect_link": "或以链接发送：链接会自动出现在 {name} 上，无需输入。"
   }
 };
  
@@ -4788,6 +4860,7 @@ const lost = (tr) => {
 
 const onPeerSignal = (from, data) => {
   if (!data || typeof data !== 'object' || typeof data.tid !== 'string' || data.tid.length > 40) return;
+  if (data.t === 'link') { gotLink(from, data); return; }
   const tr = transfers.get(data.tid);
   if (tr && tr.peerId !== from) {
     
@@ -5287,7 +5360,71 @@ const linkInstead = (tr, reason) => {
   signal(tr.peerId, { t: 'cancel', tid: tr.tid, r: 'link' });
   finish(tr, 'fallback', reason || 'ice_timeout');
   closeCard(tr);
-  uploadAsLink(tr.files, 'link', tr);
+  uploadAsLink(tr.files, 'link', tr, true);
+};
+
+
+
+
+
+
+const RELAY_MS = 2 * 60 * 60 * 1000;
+document.addEventListener('lw:share-link', (e) => {
+  const relay = e.detail && e.detail.relay;
+  if (!relay || Date.now() - relay.at > RELAY_MS) return;
+  const url = e.detail && e.detail.url;
+  const peer = url ? findPeer(relay) : null;
+  if (!peer) {
+    ga('p2p_link_relay', { result: url ? 'peer_gone' : 'no_link' });
+    if (url) toast(t('link_not_sent', { name: relay.name }));
+    return;
+  }
+  signal(peer.id, { t: 'link', tid: relay.tid, url, count: relay.count, total: relay.total });
+  ga('p2p_link_relay', { result: 'sent' });
+  toast(t('link_sent', { name: peer.name }));
+});
+
+
+
+const relayedLink = (raw) => {
+  if (typeof raw !== 'string' || raw.length > 2000) return null;
+  let url;
+  try { url = new URL(raw); } catch (e) { return null; }
+  const host = url.hostname;
+  const ours = host === 'limewire.com' || (location.hostname.startsWith('staging.') && host.endsWith('.bluegreenenv.com'));
+  if (url.protocol !== 'https:' || !ours || !/^\/d\/[A-Za-z0-9]+$/.test(url.pathname) || url.hash.length < 2) return null;
+  return url.href;
+};
+
+const linksShown = new Set();
+const gotLink = (from, data) => {
+  const peer = peers.get(from);
+  const url = relayedLink(data.url);
+  if (!peer || !url || linksShown.has(data.tid)) return;
+  linksShown.add(data.tid);
+  const tr = transfers.get(data.tid);
+  if (tr && tr.card) closeCard(tr);
+  const card = el('div', 'lw-p2p-card lw-p2p-closable');
+  card.dataset.state = 'done';
+  card.appendChild(el('p', 'lw-p2p-title', t('link_got_title', { name: peer.name })));
+  const count = Number(data.count);
+  const total = Number(data.total);
+  if (count > 0 && total >= 0) card.appendChild(el('p', 'lw-p2p-note', summary(count, total)));
+  card.appendChild(el('p', 'lw-p2p-note', t('link_any_network') + ' ' + t('later_ttl')));
+  const actions = el('div', 'lw-p2p-actions');
+  const open = el('a', 'lw-p2p-btn', t('link_open'));
+  open.href = url;
+  open.target = '_blank';
+  open.rel = 'noopener';
+  open.addEventListener('click', () => ga('p2p_link_open'));
+  actions.appendChild(open);
+  card.appendChild(actions);
+  const x = button('lw-p2p-x', '', () => card.remove());
+  x.setAttribute('aria-label', t('close'));
+  x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  card.appendChild(x);
+  cards.appendChild(card);
+  ga('p2p_link_received');
 };
 
 
@@ -5299,9 +5436,13 @@ const manualLinkHint = () => {
 
 
 
-const uploadAsLink = (files, kind, tr) => {
+const uploadAsLink = (files, kind, tr, toPeer) => {
   ga(kind === 'keep' ? 'p2p_keep_copy' : 'p2p_fallback_link', { size: sizeBucket(files.reduce((s, f) => s + f.size, 0)) });
   if (tr && tr.role === 'send' && tr.result === 'failed') stat('fallback', tr.reason, sizeBucket(tr.total), tr.via);
+  window.lwP2pRelay = toPeer && tr ? {
+    tid: tr.tid, id: tr.peerId, pk: tr.peerPk, name: tr.peerName, platform: tr.peerPlatform,
+    count: tr.count, total: tr.total, at: Date.now(),
+  } : null;
   const input = document.getElementById('select-files-input');
   const go = () => {
     const box = new DataTransfer();
@@ -5570,7 +5711,8 @@ const drawCard = (tr) => {
       }));
     }
     if (tr.role === 'send') {
-      linkCta('send_link_instead', t('link_any_network') + ' ' + t('later_ttl'), () => uploadAsLink(tr.files, 'link', tr));
+      if (noPath && peer) note(t('fail_connect_link', { name }));
+      linkCta('send_link_instead', t('link_any_network') + ' ' + t('later_ttl'), () => uploadAsLink(tr.files, 'link', tr, true));
     } else {
       note(t('ask_for_link', { name }));
     }
