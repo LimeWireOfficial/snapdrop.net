@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://snapdrop.net/images/twitter-stream.jpg">
 <meta property="og:image" content="https://snapdrop.net/images/twitter-stream.jpg">
 <link rel="stylesheet" type="text/css" href="styles.css?v=7efa4545fa">
-<link rel="stylesheet" type="text/css" href="/css/style.css?v=aa5b5a1f06">
+<link rel="stylesheet" type="text/css" href="/css/style.css?v=02f85814f4">
 <link rel="stylesheet" href="/css/lw_p2p.css?v=fdb9480552">
 <link rel="stylesheet" href="/css/lw_skin.css?v=426d7c9329">
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lwTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
@@ -52,7 +52,7 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 	  gtag('config', 'G-ZT7HYZWBL7');
 </script>
 
-<script src="/js/promo_banner.js?v=f4019d711d"></script>
+<script>document.documentElement.classList.add('lw_promo_on')</script><script src="/js/promo_banner.js?v=f4019d711d" defer></script>
 
 <script>
 if ('serviceWorker' in navigator) {
@@ -532,7 +532,7 @@ if ('serviceWorker' in navigator) {
 </div>
 <x-about id="about" class="full center column">
   <section class="center column fade-in">
-    <header class="row-reverse"> <a href="#" class="close icon-button">
+    <header class="row-reverse"> <a aria-label="Close" href="#" class="close icon-button">
       <svg class="icon">
         <use xlink:href="#close" />
       </svg>
