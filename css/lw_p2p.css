@@ -210,7 +210,9 @@ a.lw-p2p-btn { display: inline-block; text-decoration: none; text-align: center;
 	box-sizing: border-box;
 	width: calc(340px + var(--lw-cards-pad) * 2);
 	max-width: calc(100vw - 32px + var(--lw-cards-pad) * 2);
-	max-height: calc(100vh - 140px + var(--lw-cards-pad) * 2);
+	max-height: calc(100vh - 140px - var(--lw-ad-bottom, 0px) + var(--lw-cards-pad) * 2);
+	
+	margin-bottom: var(--lw-ad-bottom, 0px);
 	padding: var(--lw-cards-pad);
 	overflow-y: auto;
 	display: flex;
