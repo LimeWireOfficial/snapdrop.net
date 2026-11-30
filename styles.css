@@ -178,109 +178,15 @@ body>header a {
     margin-left: 8px;
 }
 
-
-
-x-peers {
-    width: 100%;
-    overflow: hidden;
-    flex-flow: row wrap;
-    z-index: 2;
-    height: 130px;
-}
-
-
-
-x-no-peers {
-    padding: 8px;
-    text-align: center;
-    
-    animation: fade-in 300ms;
-    animation-delay: 500ms;
-    animation-fill-mode: backwards;
-}
-
-x-no-peers h2,
-x-no-peers a {
-    color: var(--primary-color);
-}
-
-x-peers:not(:empty)+x-no-peers {
-    display: none;
-}
-
-
-
-
-
-x-peer {
-    -webkit-user-select: none;
-    user-select: none;
-	cursor: default;
-}
-
-x-peer label {
-    width: var(--peer-width);
-    padding: 8px;
-    cursor: default;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-    position: relative;
-}
-
-x-peer .name {
-    width: var(--peer-width);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: center;
-}
-
 input[type="file"] {
     visibility: hidden;
     position: absolute;
-}
-
-x-peer x-icon {
-    --icon-size: 40px;
-    width: var(--icon-size);
-    padding: 12px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    color: white;
-    display: flex;
-    margin-bottom: 8px;
-    transition: transform 150ms;
-    will-change: transform;
-}
-
-x-peer:not([transfer]):hover x-icon,
-x-peer:not([transfer]):focus x-icon {
-    transform: scale(1.05);
-}
-
-x-peer[transfer] x-icon {
-    box-shadow: none;
-    opacity: 0.8;
-    transform: scale(1);
 }
 
 .status,
 .device-name {
     height: 18px;
     opacity: 0.7;
-}
-
-x-peer[transfer] .status:before {
-    content: 'Transferring...';
-}
-
-x-peer:not([transfer]) .status,
-x-peer[transfer] .device-name {
-    display: none;
-}
-
-x-peer x-icon {
-    animation: pop 600ms ease-out 1;
 }
 
 @keyframes pop {
@@ -291,10 +197,6 @@ x-peer x-icon {
     40% {
         transform: scale(1.2);
     }
-}
-
-x-peer[drop] x-icon {
-    transform: scale(1.1);
 }
 
 
@@ -582,14 +484,6 @@ button::-moz-focus-inner {
     transform: var(--progress);
 }
 
-.over50 {
-    clip: rect(auto, auto, auto, auto);
-}
-
-.over50 .circle.right {
-    transform: rotate(180deg);
-}
-
 
 
 [placeholder]:empty:before {
@@ -631,43 +525,13 @@ x-toast:not([show]):not(:hover) {
 
 
 
-x-instructions {
-    position: absolute;
-    top: 120px;
-    opacity: 0.5;
-    transition: opacity 300ms;
-    z-index: -1;
-    text-align: center;
-}
-
-x-instructions:before {
-    content: attr(mobile);
-}
-
-x-peers:empty~x-instructions {
-    opacity: 0;
-}
-
-
-
-
 @media (min-height: 800px) {
     footer {
         margin-bottom: 16px;
     }
 }
 
-@media screen and (min-height: 800px),
-screen and (min-width: 1100px) {
-    x-instructions:before {
-        content: attr(desktop);
-    }
-}
-
 @media (max-height: 420px) {
-    x-instructions {
-        top: 24px;
-    }
 
     footer .logo {
         --icon-size: 40px;
@@ -680,10 +544,6 @@ screen and (min-width: 1100px) {
     
     body {
         overscroll-behavior-y: none;
-    }
-
-    x-instructions:before {
-        content: attr(mobile);
     }
 }
 

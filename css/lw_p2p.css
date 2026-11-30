@@ -381,10 +381,6 @@ html.lw-p2p-hold, html.lw-p2p-hold body { overflow: hidden; }
 	.lw-p2p-chip.lw-p2p-ringed { display: flex; }
 }
 
-.user.you .peer .user-info {
-	display: none;
-}
-
 @media screen and (max-width: 768px) {
 	
 	body .main_content {
@@ -399,24 +395,6 @@ html.lw-p2p-hold, html.lw-p2p-hold body { overflow: hidden; }
 	.lw-p2p-cards { left: calc(12px - var(--lw-cards-pad)); right: calc(12px - var(--lw-cards-pad)); width: auto; max-width: none; bottom: calc(60px - var(--lw-cards-pad)); }
 	.lw-p2p-pair-show { flex-direction: column; text-align: center; }
 	.lw-p2p-qr { flex-basis: auto; width: 170px; height: 170px; }
-}
-
-
-.lw-p2p-fx .circles .circle { animation: lw-p2p-wave 3.6s ease-out infinite; }
-.lw-p2p-fx .circles .circle:nth-child(2) { animation-delay: .25s; }
-.lw-p2p-fx .circles .circle:nth-child(3) { animation-delay: .5s; }
-.lw-p2p-fx .circles .circle:nth-child(4) { animation-delay: .75s; }
-.lw-p2p-fx .circles .circle:nth-child(5) { animation-delay: 1s; }
-.lw-p2p-fx .circles .circle:nth-child(6) { animation-delay: 1.25s; }
-html.lw-p2p-fx[data-lw-p2p="near"] .circles .circle { animation-duration: 7s; }
-html.lw-p2p-fx[data-lw-p2p="busy"] .circles .circle { animation-duration: 1.8s; animation-name: lw-p2p-wave-busy; }
-@keyframes lw-p2p-wave {
-	0%, 30%, 100% { stroke: rgba(160, 160, 160, .55); stroke-width: 1; }
-	12% { stroke: rgba(51, 103, 214, .55); stroke-width: 2; }
-}
-@keyframes lw-p2p-wave-busy {
-	0%, 40%, 100% { stroke: rgba(160, 160, 160, .55); stroke-width: 1; }
-	15% { stroke: rgba(66, 133, 244, .9); stroke-width: 3; }
 }
 
 .lw-p2p-beams {
@@ -750,7 +728,6 @@ html.lw-p2p-fx body > footer {
 	font-size: 12px;
 	line-height: 1.5;
 }
-html.lw-p2p-fx body > footer #displayName { flex-basis: 100%; font-size: 13px; }
 html.lw-p2p-fx body > footer .font-body2 { font-size: 12px; }
 
 @media screen and (min-width: 769px) {
