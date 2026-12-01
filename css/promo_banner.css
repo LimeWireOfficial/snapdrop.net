@@ -217,14 +217,14 @@
 	transform-box: fill-box;
 	transform-origin: 50% 50%;
 	animation: lw_promo_lock .35s cubic-bezier(.2, 1.6, .4, 1) 1.8s both,
-		lw_promo_pulse 1.6s ease-in-out 2.2s infinite;
+		lw_promo_pulse 1.6s ease-in-out 2.2s 2;
 }
 .lw_promo_halo {
 	opacity: 0;
-	animation: lw_promo_halo 2.4s ease-in-out 1.9s infinite;
+	animation: lw_promo_halo 2.4s ease-in-out 1.9s 2 forwards;
 }
 .lw_promo_bot rect[fill="#FF2B3D"] {
-	animation: lw_promo_blink 1.6s steps(1) 2s infinite;
+	animation: lw_promo_blink 1.6s steps(1) 2s 3;
 }
 @keyframes lw_promo_rise { from { transform: translateY(6px) scale(.4); opacity: 0; } }
 @keyframes lw_promo_beam {

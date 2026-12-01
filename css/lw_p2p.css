@@ -165,11 +165,21 @@ a.lw-p2p-btn { display: inline-block; text-decoration: none; text-align: center;
 .lw-p2p-pairbtn.lw-p2p-attention {
 	background: #3367d6;
 	color: #fff;
-	animation: lw-p2p-pulse 1.8s ease-in-out infinite;
+	position: relative;
+}
+
+.lw-p2p-pairbtn.lw-p2p-attention::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	border-radius: inherit;
+	box-shadow: 0 0 0 3px rgba(51, 103, 214, .4);
+	pointer-events: none;
+	animation: lw-p2p-pulse 1.8s ease-out infinite;
 }
 @keyframes lw-p2p-pulse {
-	0%, 100% { box-shadow: 0 0 0 0 rgba(51, 103, 214, .4); }
-	50% { box-shadow: 0 0 0 8px rgba(51, 103, 214, 0); }
+	from { transform: scale(1); opacity: 1; }
+	to { transform: scale(1.06, 1.35); opacity: 0; }
 }
 .lw-p2p-ghost { background: #fff; color: #3367d6; }
 
