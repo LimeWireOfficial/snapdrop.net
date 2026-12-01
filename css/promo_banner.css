@@ -348,3 +348,21 @@
 	}
 }
 
+
+
+html.lw_promo_on body:not(:has(> .lw_promo))::before {
+	content: '';
+	display: block;
+	flex: none;
+	order: -1;
+	align-self: stretch;
+	min-height: var(--lw-promo-h);
+	background: var(--lw-promo-bg);
+}
+@media screen and (max-width: 768px) {
+	html.lw_promo_on body:not(:has(> .lw_promo))::before { min-height: 60px; }
+}
+
+@media screen and (min-width: 769px) {
+	html.lw_promo_on body.lw_promo_fixed::before { display: none; }
+}

@@ -4090,6 +4090,32 @@ if (column) column.appendChild(bar); else main.appendChild(bar);
 
 
 
+const HINT_ROOM_KEYS = ['status_connecting', 'hint_searching', 'hint_empty', 'hint_crowded', 'hint_offline',
+  IS_TOUCH ? 'hint_peers_touch' : 'hint_peers_desktop'];
+let hintRoomWidth = -1;
+const reserveHintRoom = () => {
+  const width = hint.clientWidth;
+  if (!width || width === hintRoomWidth) return;
+  hintRoomWidth = width;
+  const probe = hint.cloneNode(false);
+  probe.removeAttribute('style');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + width + 'px';
+  bar.appendChild(probe);
+  let room = 0;
+  HINT_ROOM_KEYS.forEach((key) => {
+    probe.textContent = t(key, { site: SITE_NAME }).replace(/Wi-Fi/g, "Wi\u2011Fi");
+    room = Math.max(room, probe.offsetHeight);
+  });
+  probe.remove();
+  hint.style.minHeight = room + 'px';
+};
+reserveHintRoom();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { hintRoomWidth = -1; reserveHintRoom(); });
+
+
+
+
 const stage = FX ? el('div', 'lw-p2p-stage') : null;
 const youName = FX ? el('span', 'lw-p2p-name') : null;
 if (FX) {
@@ -4491,6 +4517,7 @@ const renderPeers = () => {
 };
 
 const updateHint = () => {
+  reserveHintRoom();
   let text;
   if (state === 'no_webrtc') text = t('hint_no_webrtc');
   else if (state === 'elsewhere') text = t(tabBusy ? 'tab_busy' : 'tab_elsewhere', { site: SITE_NAME });

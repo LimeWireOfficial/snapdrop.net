@@ -238,6 +238,8 @@ a.lw-p2p-btn { display: inline-block; text-decoration: none; text-align: center;
 .lw-p2p-note { margin: 0 0 6px; color: #5f6368; font-size: 13px; }
 .lw-p2p-alert { color: #8a5a00; }
 .lw-p2p-error { color: #b42318; min-height: 1em; }
+
+.lw-p2p-modal-box .lw-p2p-expiry, .lw-p2p-modal-box .lw-p2p-error { min-height: 1.4em; line-height: 1.4; }
 .lw-p2p-error.lw-p2p-wait { color: #3367d6; }
 .lw-p2p-files { list-style: none; margin: 6px 0; padding: 0; max-height: 220px; overflow-y: auto; }
 .lw-p2p-files li {
@@ -396,6 +398,8 @@ html.lw-p2p-hold, html.lw-p2p-hold body { overflow: hidden; }
 	.lw-p2p-cards { left: calc(12px - var(--lw-cards-pad)); right: calc(12px - var(--lw-cards-pad)); width: auto; max-width: none; bottom: calc(60px - var(--lw-cards-pad)); }
 	.lw-p2p-pair-show { flex-direction: column; text-align: center; }
 	.lw-p2p-qr { flex-basis: auto; width: 170px; height: 170px; }
+	
+	.lw-p2p-modal { align-items: flex-start; }
 }
 
 .lw-p2p-beams {
