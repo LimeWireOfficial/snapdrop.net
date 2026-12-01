@@ -6,6 +6,54 @@
 	 
 	var SITE = 'snapdrop';
 	var UTM_SOURCE = 'sd';
+	var A2A_COPY = {"en": ["From the U.S.: $0 transfer fee", "Partner · A2A waitlist", "Compare costs"], "es": ["Desde EE. UU.: $0 de comisión por envío", "Socio · Lista de espera A2A", "Comparar costos"], "ar": ["من أمريكا: رسوم التحويل $0", "شريك · قائمة انتظار A2A", "قارن التكاليف"], "bn": ["যুক্তরাষ্ট্র থেকে: ট্রান্সফার ফি $0", "অংশীদার · A2A অপেক্ষমাণ তালিকা", "খরচ তুলনা করুন"], "de": ["Aus den USA: $0 Überweisungsgebühr", "Partner · A2A-Warteliste", "Kosten vergleichen"], "fa": ["از آمریکا: کارمزد انتقال $0", "شریک · فهرست انتظار A2A", "مقایسه هزینه‌ها"], "fr": ["Depuis les USA : 0 $ de frais de transfert", "Partenaire · Liste d’attente A2A", "Comparer les coûts"], "hi": ["अमेरिका से: ट्रांसफ़र शुल्क $0", "साझेदार · A2A प्रतीक्षा सूची", "खर्च की तुलना करें"], "id": ["Dari AS: biaya transfer $0", "Mitra · Daftar tunggu A2A", "Bandingkan biaya"], "it": ["Dagli USA: $0 di commissione di invio", "Partner · Lista d’attesa A2A", "Confronta i costi"], "ja": ["米国から：送金手数料 $0", "提携先 · A2A ウェイティングリスト", "費用を比較"], "ko": ["미국에서: 송금 수수료 $0", "제휴 · A2A 대기자 명단", "비용 비교"], "nl": ["Vanuit de VS: $0 overboekingskosten", "Partner · A2A-wachtlijst", "Vergelijk kosten"], "pl": ["Z USA: opłata za przelew $0", "Partner · Lista oczekujących A2A", "Porównaj koszty"], "pt": ["Dos EUA: taxa de envio de US$ 0", "Parceiro · Lista de espera A2A", "Comparar custos"], "th": ["จากสหรัฐฯ: ค่าธรรมเนียมโอน $0", "พันธมิตร · รายชื่อรอ A2A", "เปรียบเทียบค่าใช้จ่าย"], "tr": ["ABD’den: transfer ücreti $0", "İş ortağı · A2A bekleme listesi", "Maliyetleri karşılaştır"], "vi": ["Từ Mỹ: phí chuyển tiền $0", "Đối tác · Danh sách chờ A2A", "So sánh chi phí"], "zh": ["从美国汇款：转账手续费 $0", "合作伙伴 · A2A 候补名单", "比较费用"], "cs": ["Z USA: poplatek za převod $0", "Partner · Čekací listina A2A", "Porovnat náklady"]};
+	var A2A_KEY = 'lw_promo_us';
+	var A2A_COUNTRIES = ['MX', 'DO', 'GT', 'HN', 'IN', 'PH', 'CN', 'JM', 'HT', 'NG', 'GH', 'KE'];
+	var partnerChoice = null;
+
+	function partnerVariant(country) {
+		if (country !== 'US' && A2A_COUNTRIES.indexOf(country) < 0) return 'not_enrolled';
+		if (partnerChoice) return partnerChoice;
+		try {
+			var saved = window.localStorage.getItem(A2A_KEY);
+			partnerChoice = saved === 'a2a' || saved === 'control' ? saved :
+				(Math.random() < 0.5 ? 'a2a' : 'control');
+			window.localStorage.setItem(A2A_KEY, partnerChoice);
+		} catch (error) {
+			console.warn('Partner promotion assignment could not be saved', error);
+			partnerChoice = 'control';
+		}
+		return partnerChoice;
+	}
+
+	function partnerOffer(country, page) {
+		var locale = A2A_COPY[page] ? page : 'en';
+		var source = 'page';
+		if (country === 'US' && page === 'en') {
+			var languages = navigator.languages || [navigator.language || 'en'];
+			for (var i = 0; i < languages.length; i++) {
+				var base = languages[i].toLowerCase().split('-')[0];
+				if (A2A_COPY[base]) {
+					locale = base;
+					source = locale === page ? 'page' : 'browser';
+					break;
+				}
+			}
+		}
+		var corridor = A2A_COUNTRIES.indexOf(country) >= 0 ? country.toLowerCase() : '';
+		var role = country === 'US' ? 'sender' : 'recipient';
+		var creative = 'a2a_' + role + '_' + locale + '_' + (corridor || 'all');
+		
+		var path = locale !== 'en' && locale !== 'cs' ? '/' + locale : '';
+		return {
+			locale: locale, country: country, source: source, variant: 'a2a',
+			experiment: 'a2a', role: role, creative: creative,
+			copy: A2A_COPY[locale],
+			href: 'https://limewire.com' + path + '/tools/remittance-fee-calculator' +
+				'?utm_source=' + UTM_SOURCE + '&utm_medium=banner&utm_campaign=a2a_2026q4' +
+				'&utm_content=' + creative + (corridor ? '&c=' + corridor : '')
+		};
+	}
 
 	var COUNTRY_KEY = 'lw_promo_country';
 	var GEO_TIMEOUT = 1500;
@@ -300,9 +348,9 @@
 
 		var promotion = {
 			site: SITE,
-			promotion_id: 'whos_the_bot',
-			promotion_name: "Who's the Bot",
-			creative_id: 'wtb_' + info.variant + '_' + info.locale,
+			promotion_id: info.variant === 'a2a' ? 'a2a' : 'whos_the_bot',
+			promotion_name: info.variant === 'a2a' ? 'A2A' : "Who's the Bot",
+			creative_id: info.creative || 'wtb_' + info.variant + '_' + info.locale,
 			creative_name: 'top_banner_' + info.variant + '_' + info.locale,
 			creative_slot: 'promo_top'
 		};
@@ -318,6 +366,8 @@
 			creative_slot: promotion.creative_slot,
 			promo_locale: info.locale,
 			promo_variant: info.variant,
+			partner_variant: info.experiment,
+			promo_role: info.role,
 			promo_country: info.country || 'unknown',
 			promo_locale_source: info.source || 'country',
 			items: [{
@@ -385,13 +435,12 @@
 		});
 
 		var page = pageLocale();
-
 		
-
-		var localeReady = page ? Promise.resolve({ locale: page, country: '', from: 'page' })
-			: countryReady.then(function (country) {
-				return { locale: COUNTRIES[country] || 'en', country: country, from: 'country' };
-			});
+		var localeReady = countryReady.then(function (country) {
+			var locale = page || COUNTRIES[country] || 'en';
+			if (page === 'en' && COUNTRIES[country] === 'ru') locale = 'ru';
+			return { locale: locale, country: country, from: page ? 'page' : 'country' };
+		});
 
 		
 
@@ -400,7 +449,31 @@
 			var creative = CREATIVES[locale];
 			var v = variant();
 			if (!banner.parentNode) return;
-			info = { locale: locale, country: pick.country, source: pick.from, variant: v };
+			info = {
+				locale: locale, country: pick.country, source: pick.from, variant: v,
+				experiment: partnerVariant(pick.country)
+			};
+
+			if (info.experiment === 'a2a') {
+				info = partnerOffer(pick.country, page || locale);
+				banner.classList.add('lw_promo_a2a');
+				banner.setAttribute('aria-label', 'A2A');
+				banner.setAttribute('data-variant', 'a2a');
+				banner.setAttribute('dir', info.locale === 'ar' || info.locale === 'fa' ? 'rtl' : 'ltr');
+				link.href = info.href;
+				link.lang = info.locale;
+				link.setAttribute('rel', 'sponsored noopener noreferrer');
+				banner.querySelector('.lw_promo_brand').removeAttribute('dir');
+				banner.querySelector('.lw_promo_brand').textContent = info.copy[1];
+				banner.querySelector('.lw_promo_live').textContent = '';
+				paintCopy(banner.querySelector('.lw_promo_text'), { text: info.copy[0], hi: '$0' });
+				banner.querySelector('.lw_promo_cta_label').textContent = info.copy[2];
+				banner.querySelector('.lw_promo_close').setAttribute('aria-label', CLOSE[info.locale] || CLOSE.en);
+				banner.querySelector('.lw_promo_arrow').textContent =
+					info.locale === 'ar' || info.locale === 'fa' ? '\u2190' : '\u2192';
+				banner.classList.add('lw_promo_ready');
+				return;
+			}
 
 			link.href = gameUrl(locale, v);
 			link.lang = locale;
@@ -420,15 +493,7 @@
 			paint(pick);
 			if (!banner.parentNode) return;
 
-			
-
-			countryReady.then(function (country) {
-				if (page === 'en' && COUNTRIES[country] === 'ru' && banner.parentNode) {
-					paint({ locale: 'ru', country: country, from: 'country' });
-				}
-				info.country = info.country || country;
-				track('view_promotion', info);
-			});
+			track('view_promotion', info);
 			link.addEventListener('click', function () {
 				track('select_promotion', info);
 			});
