@@ -6,7 +6,7 @@
 	 
 	var SITE = 'snapdrop';
 	var UTM_SOURCE = 'sd';
-	var A2A_COPY = {"en": ["Live in the U.S.? Send money home for less.", "Partner · A2A waitlist · $0 transfer fee", "Find savings", "Family in the U.S.? Help them cut transfer costs."], "es": ["¿Vives en EE. UU.? Envía dinero a casa por menos.", "Socio · Lista de espera A2A · $0 de comisión por envío", "Calcula", "¿Familia en EE. UU.? Que paguen menos al enviarte dinero."], "ar": ["تعيش في أمريكا؟ خفّض تكلفة إرسال المال إلى أهلك.", "شريك · قائمة انتظار A2A · رسوم تحويل $0", "احسب التوفير", "عائلتك في أمريكا؟ ساعدهم على خفض تكلفة التحويل."], "bn": ["যুক্তরাষ্ট্রে থাকেন? বাড়িতে টাকা পাঠানোর খরচ কমান।", "অংশীদার · A2A অপেক্ষমাণ তালিকা · $0 ট্রান্সফার ফি", "সাশ্রয় দেখুন", "পরিবার যুক্তরাষ্ট্রে? টাকা পাঠানোর খরচ কমাতে সাহায্য করুন।"], "de": ["In den USA? Günstiger Geld nach Hause senden.", "Partner · A2A-Warteliste · 0 $ Überweisungsgebühr", "Sparcheck", "Familie in den USA? Günstiger Geld an Sie senden."], "fa": ["در آمریکا زندگی می‌کنید؟ هزینه فرستادن پول به خانواده را کم کنید.", "شریک · فهرست انتظار A2A · کارمزد انتقال $0", "حساب کنید", "خانواده‌تان در آمریکاست؟ هزینه انتقال پول را کم کنند."], "fr": ["Vous vivez aux USA ? Envoyez au pays moins cher.", "Partenaire · Liste d’attente A2A · 0 $ de frais d’envoi", "Calculez", "Famille aux USA ? Moins de frais sur leurs envois."], "hi": ["अमेरिका में रहते हैं? घर पैसे भेजने का खर्च घटाएँ।", "साझेदार · A2A प्रतीक्षा सूची · $0 ट्रांसफ़र शुल्क", "बचत देखें", "परिवार अमेरिका में है? उन्हें भेजने का खर्च घटाने में मदद करें।"], "id": ["Tinggal di AS? Hemat biaya kirim uang ke keluarga.", "Mitra · Daftar tunggu A2A · Biaya transfer $0", "Cek hemat", "Keluarga di AS? Bantu mereka hemat biaya kirim."], "it": ["Vivi negli USA? Spendi meno per mandare soldi a casa.", "Partner · Lista d’attesa A2A · $0 di commissione", "Calcola", "Famiglia negli USA? Spendano meno per mandarti soldi."], "ja": ["米国にお住まいですか？家族への送金コストを節約。", "提携先 · A2A ウェイティングリスト · 送金手数料 $0", "節約を確認", "ご家族が米国に？送金コストの節約をお手伝い。"], "ko": ["미국에 사시나요? 가족에게 보내는 송금 비용을 줄이세요.", "제휴 · A2A 대기자 명단 · 송금 수수료 $0", "절약 계산", "가족이 미국에 있나요? 송금 비용을 줄여 보세요."], "nl": ["Woon je in de VS? Stuur goedkoper geld naar huis.", "Partner · A2A-wachtlijst · $0 transferkosten", "Bespaarcheck", "Familie in de VS? Help ze besparen op transfers."], "pl": ["Mieszkasz w USA? Płać mniej za przelewy do rodziny.", "Partner · Lista oczekujących A2A · $0 opłaty za przelew", "Policz", "Rodzina w USA? Niech płaci mniej za przelewy."], "pt": ["Mora nos EUA? Pague menos para enviar dinheiro à família.", "Parceiro · Lista de espera A2A · Taxa de envio $0", "Calcule", "Família nos EUA? Que paguem menos ao enviar dinheiro."], "th": ["อยู่ในสหรัฐฯ? ส่งเงินกลับบ้านให้ถูกลง", "พันธมิตร · รายชื่อรอ A2A · ค่าธรรมเนียมโอน $0", "คำนวณ", "ครอบครัวอยู่ในสหรัฐฯ? ช่วยให้ส่งเงินถูกลง"], "tr": ["ABD’de mi yaşıyorsunuz? Ailenize ucuza para gönderin.", "İş ortağı · A2A bekleme listesi · $0 transfer ücreti", "Hesapla", "Aileniz ABD’de mi? Daha ucuza göndermelerine yardım edin."], "vi": ["Sống ở Mỹ? Giảm chi phí gửi tiền về nhà.", "Đối tác · Danh sách chờ A2A · Phí chuyển $0", "Tính ngay", "Gia đình ở Mỹ? Giúp họ giảm phí gửi tiền."], "zh": ["住在美国？给家人汇款更省钱。", "合作伙伴 · A2A 候补名单 · 转账手续费 $0", "算算能省多少", "家人在美国？帮他们省下汇款成本。"], "cs": ["Žijete v USA? Posílejte peníze rodině levněji.", "Partner · Čekací listina A2A · Poplatek za převod $0", "Spočítat", "Rodina v USA? Ať vám posílá peníze levněji."]};
+	var A2A_COPY = {"en": ["Live in the U.S.? Send money home for less.", "Partner · $0 transfer fee", "Save now", "Family in the U.S.? Help them cut transfer costs."], "es": ["¿Vives en EE. UU.? Envía dinero a casa por menos.", "Socio · $0 de comisión por envío", "Ahorra ya", "¿Familia en EE. UU.? Que paguen menos al enviarte dinero."], "ar": ["تعيش في أمريكا؟ خفّض تكلفة إرسال المال إلى أهلك.", "شريك · رسوم تحويل $0", "وفّر الآن", "عائلتك في أمريكا؟ ساعدهم على خفض تكلفة التحويل."], "bn": ["যুক্তরাষ্ট্রে থাকেন? বাড়িতে টাকা পাঠানোর খরচ কমান।", "অংশীদার · $0 ট্রান্সফার ফি", "সাশ্রয় করুন", "পরিবার যুক্তরাষ্ট্রে? টাকা পাঠানোর খরচ কমাতে সাহায্য করুন।"], "de": ["In den USA? Günstiger Geld nach Hause senden.", "Partner · 0 $ Überweisungsgebühr", "Jetzt sparen", "Familie in den USA? Günstiger Geld an Sie senden."], "fa": ["در آمریکا زندگی می‌کنید؟ هزینه فرستادن پول به خانواده را کم کنید.", "شریک · کارمزد انتقال $0", "صرفه‌جویی کنید", "خانواده‌تان در آمریکاست؟ هزینه انتقال پول را کم کنند."], "fr": ["Vous vivez aux USA ? Envoyez au pays moins cher.", "Partenaire · 0 $ de frais d’envoi", "Économisez", "Famille aux USA ? Moins de frais sur leurs envois."], "hi": ["अमेरिका में रहते हैं? घर पैसे भेजने का खर्च घटाएँ।", "साझेदार · $0 ट्रांसफ़र शुल्क", "बचत करें", "परिवार अमेरिका में है? उन्हें भेजने का खर्च घटाने में मदद करें।"], "id": ["Tinggal di AS? Hemat biaya kirim uang ke keluarga.", "Mitra · Biaya transfer $0", "Hemat sekarang", "Keluarga di AS? Bantu mereka hemat biaya kirim."], "it": ["Vivi negli USA? Spendi meno per mandare soldi a casa.", "Partner · $0 di commissione", "Risparmia", "Famiglia negli USA? Spendano meno per mandarti soldi."], "ja": ["米国にお住まいですか？家族への送金コストを節約。", "提携先 · 送金手数料 $0", "今すぐ節約", "ご家族が米国に？送金コストの節約をお手伝い。"], "ko": ["미국에 사시나요? 가족에게 보내는 송금 비용을 줄이세요.", "제휴 · 송금 수수료 $0", "지금 절약", "가족이 미국에 있나요? 송금 비용을 줄여 보세요."], "nl": ["Woon je in de VS? Stuur goedkoper geld naar huis.", "Partner · $0 transferkosten", "Bespaar nu", "Familie in de VS? Help ze besparen op transfers."], "pl": ["Mieszkasz w USA? Płać mniej za przelewy do rodziny.", "Partner · $0 opłaty za przelew", "Oszczędzaj", "Rodzina w USA? Niech płaci mniej za przelewy."], "pt": ["Mora nos EUA? Pague menos para enviar dinheiro à família.", "Parceiro · Taxa de envio $0", "Economize", "Família nos EUA? Que paguem menos ao enviar dinheiro."], "th": ["อยู่ในสหรัฐฯ? ส่งเงินกลับบ้านให้ถูกลง", "พันธมิตร · ค่าธรรมเนียมโอน $0", "ประหยัดเลย", "ครอบครัวอยู่ในสหรัฐฯ? ช่วยให้ส่งเงินถูกลง"], "tr": ["ABD’de mi yaşıyorsunuz? Ailenize ucuza para gönderin.", "İş ortağı · $0 transfer ücreti", "Tasarruf et", "Aileniz ABD’de mi? Daha ucuza göndermelerine yardım edin."], "vi": ["Sống ở Mỹ? Giảm chi phí gửi tiền về nhà.", "Đối tác · Phí chuyển $0", "Tiết kiệm ngay", "Gia đình ở Mỹ? Giúp họ giảm phí gửi tiền."], "zh": ["住在美国？给家人汇款更省钱。", "合作伙伴 · 转账手续费 $0", "立即省钱", "家人在美国？帮他们省下汇款成本。"], "cs": ["Žijete v USA? Posílejte peníze rodině levněji.", "Partner · Poplatek za převod $0", "Ušetřete", "Rodina v USA? Ať vám posílá peníze levněji."]};
 	var A2A_KEY = 'lw_promo_us';
 	var A2A_COUNTRIES = ['MX', 'DO', 'GT', 'HN', 'IN', 'PH', 'CN', 'JM', 'HT', 'NG', 'GH', 'KE'];
 	var partnerChoice = null;
@@ -42,7 +42,7 @@
 		}
 		var corridor = A2A_COUNTRIES.indexOf(country) >= 0 ? country.toLowerCase() : '';
 		var role = country === 'US' ? 'sender' : 'recipient';
-		var creative = 'a2a_' + role + '_' + locale + '_' + (corridor || 'all') + '_v3';
+		var creative = 'a2a_' + role + '_' + locale + '_' + (corridor || 'all') + '_v4';
 		
 		var path = locale !== 'en' && locale !== 'cs' ? '/' + locale : '';
 		return {
@@ -466,19 +466,26 @@
 				
 
 				link.innerHTML =
-					'<svg class="lw_a2a_flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">' +
-						'<rect width="22" height="15" rx="2" fill="#fff"/>' +
-						'<path stroke="#B22234" stroke-width="1.16" d="M0 .58h22M0 2.9h22M0 5.22h22M0 7.54h22M0 9.86h22M0 12.18h22M0 14.42h22"/>' +
-						'<path fill="#3C3B6E" d="M2 0h7v8.1H0V2a2 2 0 0 1 2-2Z"/>' +
-						'<path fill="#fff" d="M1.6 1.6h.9v.9h-.9zM4 1.6h.9v.9H4zM6.4 1.6h.9v.9h-.9zM2.8 3.6h.9v.9h-.9zM5.2 3.6h.9v.9h-.9zM1.6 5.6h.9v.9h-.9zM4 5.6h.9v.9H4zM6.4 5.6h.9v.9h-.9z"/>' +
-					'</svg>' +
-					'<span class="lw_a2a_copy"><span class="lw_promo_text"></span>' +
-						'<span class="lw_a2a_badge"></span></span>' +
-					'<span class="lw_promo_cta"><span class="lw_promo_cta_label"></span></span>';
+					'<span class="lw_a2a_body"><span class="lw_a2a_head">' +
+						'<svg class="lw_a2a_flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">' +
+							'<rect width="22" height="15" rx="2" fill="#fff"/>' +
+							'<path stroke="#B22234" stroke-width="1.16" d="M0 .58h22M0 2.9h22M0 5.22h22M0 7.54h22M0 9.86h22M0 12.18h22M0 14.42h22"/>' +
+							'<path fill="#3C3B6E" d="M2 0h7v8.1H0V2a2 2 0 0 1 2-2Z"/>' +
+							'<path fill="#fff" d="M1.6 1.6h.9v.9h-.9zM4 1.6h.9v.9H4zM6.4 1.6h.9v.9h-.9zM2.8 3.6h.9v.9h-.9zM5.2 3.6h.9v.9h-.9zM1.6 5.6h.9v.9h-.9zM4 5.6h.9v.9H4zM6.4 5.6h.9v.9h-.9z"/>' +
+						'</svg>' +
+						'<b class="lw_a2a_brand" lang="en" dir="ltr">A2A Bank</b>' +
+						'<span class="lw_a2a_disc"></span></span>' +
+						'<span class="lw_a2a_sep" aria-hidden="true"></span>' +
+						'<span class="lw_a2a_copy"><span class="lw_promo_text"></span>' +
+							'<span class="lw_a2a_badge"></span></span></span>' +
+					'<span class="lw_promo_cta"><span class="lw_promo_cta_label"></span>' +
+						'<span class="lw_a2a_arrow" aria-hidden="true"></span></span>';
 				var hook = /^[^?\uFF1F\u061F]*[?\uFF1F\u061F]/.exec(info.copy[0]);
 				paintCopy(link.querySelector('.lw_promo_text'), { text: info.copy[0], hi: hook ? hook[0] : '' });
 				link.querySelector('.lw_a2a_badge').textContent = info.copy[1];
+				link.querySelector('.lw_a2a_disc').textContent = '\u00B7 ' + info.copy[1].split(' \u00B7 ')[0];
 				link.querySelector('.lw_promo_cta_label').textContent = info.copy[2];
+				link.querySelector('.lw_a2a_arrow').textContent = info.locale === 'ar' || info.locale === 'fa' ? ' \u2190' : ' \u2192';
 				banner.querySelector('.lw_promo_close').setAttribute('aria-label', CLOSE[info.locale] || CLOSE.en);
 				banner.classList.add('lw_promo_ready');
 				return;

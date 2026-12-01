@@ -384,12 +384,48 @@ html.lw_promo_on body:not(:has(> .lw_promo))::before {
 	padding: 4px 6px;
 	padding-inline-start: 16px;
 }
+.lw_a2a_body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.lw_a2a_head {
+	flex: none;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
 .lw_a2a_flag {
 	flex: none;
 	width: 22px;
 	height: 15px;
 	border-radius: 2px;
-	box-shadow: 0 0 0 1px rgba(255, 255, 255, .15);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, .2);
+}
+.lw_a2a_brand {
+	flex: none;
+	white-space: nowrap;
+	font: 800 16px/20px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+	letter-spacing: -.01em;
+	color: #FFFFFF;
+}
+.lw_a2a_disc {
+	display: none;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font: 400 11px/14px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+	color: #A9C79A;
+}
+.lw_a2a_sep {
+	flex: none;
+	width: 1px;
+	height: 24px;
+	background: rgba(155, 225, 93, .35);
 }
 .lw_a2a_copy {
 	flex: 1;
@@ -399,6 +435,9 @@ html.lw_promo_on body:not(:has(> .lw_promo))::before {
 	justify-content: center;
 }
 .lw_promo_a2a .lw_promo_text {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 	font: 400 14px/18px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 	letter-spacing: normal;
 	color: #EAFFD5;
@@ -418,23 +457,21 @@ html.lw_promo_on body:not(:has(> .lw_promo))::before {
 .lw_promo_a2a .lw_promo_cta {
 	height: auto;
 	min-height: 32px;
-	padding: 8px 12px;
+	padding: 8px 16px;
 	border-radius: 8px;
 	background: #9BE15D;
 	color: #0F1A0F;
-	font: 800 13px/16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+	font: 800 14px/16px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 	text-align: center;
-	box-shadow: none;
+	box-shadow: 0 2px 0 #5E9E2E;
 }
 .lw_promo_a2a .lw_promo_link:hover .lw_promo_cta {
 	background: #AEEB73;
-	box-shadow: none;
+	box-shadow: 0 2px 0 #5E9E2E;
 }
 @media screen and (max-width: 768px) {
 	.lw_promo.lw_promo_a2a {
 		height: 60px;
-	}
-	.lw_promo.lw_promo_a2a {
 		min-height: 60px;
 		max-height: 60px;
 	}
@@ -445,27 +482,50 @@ html.lw_promo_on body:not(:has(> .lw_promo))::before {
 		padding: 4px 0;
 		padding-inline-start: 10px;
 	}
-	.lw_promo_a2a .lw_promo_close {
-		top: auto;
-		right: auto;
+	.lw_a2a_body {
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: center;
+		gap: 1px;
+	}
+	.lw_a2a_head {
+		gap: 6px;
+	}
+	.lw_a2a_flag {
+		width: 18px;
+		height: 12px;
+	}
+	.lw_a2a_brand {
+		font-size: 13px;
+		line-height: 16px;
+	}
+	.lw_a2a_disc {
+		display: block;
+	}
+	.lw_a2a_sep,
+	.lw_a2a_badge,
+	.lw_a2a_arrow {
+		display: none;
 	}
 	.lw_promo_a2a .lw_promo_text {
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		white-space: normal;
-		font-size: 13px;
-		line-height: 16px;
+		font-size: 12px;
+		line-height: 15px;
 	}
 	.lw_promo_a2a .lw_promo_cta {
 		max-width: 104px;
 		padding: 7px 10px;
-		font-size: 12.5px;
+		font-size: 12px;
 		line-height: 15px;
 		white-space: normal;
 	}
 	.lw_promo_a2a .lw_promo_close {
 		position: relative;
+		top: auto;
+		right: auto;
 		width: 30px;
 		height: 36px;
 		margin: 0;
