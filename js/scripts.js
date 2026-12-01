@@ -50,21 +50,31 @@ Events.on('load', () => {
     }
 
     let loading = true;
+    let running = false;
+    
+    
+    
+    
+    const shown = () => c.getClientRects().length > 0 && document.visibilityState === 'visible';
 
     function animate() {
-        if (loading || step % dw < dw - 5) {
-            requestAnimationFrame(function() {
-                drawCircles();
-                animate();
-            });
-        }
+        if (running) return;
+        if (!shown() || !(loading || step % dw < dw - 5)) return;
+        running = true;
+        requestAnimationFrame(function() {
+            running = false;
+            drawCircles();
+            animate();
+        });
     }
     window.animateBackground = function(l) {
         loading = l;
         animate();
     };
+    document.addEventListener('visibilitychange', animate);
     init();
     animate();
+    setTimeout(function() { window.animateBackground(false); }, 10000);
 });
 
 
