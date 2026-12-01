@@ -412,6 +412,7 @@
 }
 .row-reverse img {
     width: 350px;
+    height: auto;
     position: relative;
     top: 4px;
 }
