@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <script>!function(){var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"],Y={ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"};g("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:R,wait_for_update:2000});g("consent","default",Y);g("set","ads_data_redaction",!0);var t=Date.now();function v(x){return x?"granted":"denied"}function A(){if(typeof w.__tcfapi!=="function"){if(Date.now()-t<1e4)setTimeout(A,100);return}try{w.__tcfapi("addEventListener",2,function(d,ok){if(!ok||!d||(d.eventStatus!=="tcloaded"&&d.eventStatus!=="useractioncomplete"))return;if(d.gdprApplies===!1)return g("consent","update",Y);var c=d.purpose&&d.purpose.consents||{},s=!!c[1];g("consent","update",{ad_storage:v(s),ad_user_data:v(s&&c[7]),ad_personalization:v(s&&c[3]&&c[4]),analytics_storage:v(s&&(c[8]||c[9]))});if(s&&(c[8]||c[9])&&!P&&S()){P=1;g("event","page_view")}})}catch(e){}}var P=0;function S(){try{return w.performance.getEntriesByType("resource").some(function(e){return/\/g\/collect\?.*en=page_view/.test(e.name)})}catch(e){return!1}}A()}();
 !function(){var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"];function L(){var e=window.location.hostname.replace(/^www\./,""),t=document.createElement("script"),n=document.getElementsByTagName("script")[0],a="https://cmp.inmobi.com".concat("/choice/","xU6SVDXWX-PW6","/",e,"/choice.js?tag_version=V3"),p=0;t.async=!0,t.type="text/javascript",t.src=a,n.parentNode.insertBefore(t,n),function(){for(var e,t="__tcfapiLocator",n=[],a=window;a;){try{if(a.frames[t]){e=a;break}}catch(e){}if(a===window.top)break;a=a.parent}e||(!function e(){var n=a.document,p=!!a.frames[t];if(!p)if(n.body){var s=n.createElement("iframe");s.style.cssText="display:none",s.name=t,n.body.appendChild(s)}else setTimeout(e,5);return!p}(),a.__tcfapi=function(){var e,t=arguments;if(!t.length)return n;if("setGdprApplies"===t[0])t.length>3&&2===t[2]&&"boolean"==typeof t[3]&&(e=t[3],"function"==typeof t[2]&&t[2]("set",!0));else if("ping"===t[0]){var a={gdprApplies:e,cmpLoaded:!1,cmpStatus:"stub"};"function"==typeof t[2]&&t[2](a)}else"init"===t[0]&&"object"==typeof t[3]&&(t[3]=Object.assign(t[3],{tag_version:"V3"})),n.push(t)},a.addEventListener("message",(function(e){var t="string"==typeof e.data,n={};try{n=t?JSON.parse(e.data):e.data}catch(e){}var a=n.__tcfapiCall;a&&window.__tcfapi(a.command,a.version,(function(n,p){var s={__tcfapiReturn:{returnValue:n,success:p,callId:a.callId}};t&&(s=JSON.stringify(s)),e&&e.source&&e.source.postMessage&&e.source.postMessage(s,"*")}),a.parameter)}),!1))}(),function(){const e=["2:tcfeuv2","6:uspv1","7:usnatv1","8:usca","9:usvav1","10:uscov1","11:usutv1","12:usctv1"];window.__gpp_addFrame=function(e){if(!window.frames[e])if(document.body){var t=document.createElement("iframe");t.style.cssText="display:none",t.name=e,document.body.appendChild(t)}else window.setTimeout(window.__gpp_addFrame,10,e)},window.__gpp_stub=function(){var t=arguments;if(__gpp.queue=__gpp.queue||[],__gpp.events=__gpp.events||[],!t.length||1==t.length&&"queue"==t[0])return __gpp.queue;if(1==t.length&&"events"==t[0])return __gpp.events;var n=t[0],a=t.length>1?t[1]:null,p=t.length>2?t[2]:null;if("ping"===n)a({gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}},!0);else if("addEventListener"===n){"lastId"in __gpp||(__gpp.lastId=0),__gpp.lastId++;var s=__gpp.lastId;__gpp.events.push({id:s,callback:a,parameter:p}),a({eventName:"listenerRegistered",listenerId:s,data:!0,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}}},!0)}else if("removeEventListener"===n){for(var i=!1,o=0;o<__gpp.events.length;o++)if(__gpp.events[o].id==p){__gpp.events.splice(o,1),i=!0;break}a({eventName:"listenerRemoved",listenerId:p,data:i,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}}},!0)}else"hasSection"===n?a(!1,!0):"getSection"===n||"getField"===n?a(null,!0):__gpp.queue.push([].slice.apply(t))},window.__gpp_msghandler=function(e){var t="string"==typeof e.data;try{var n=t?JSON.parse(e.data):e.data}catch(e){n=null}if("object"==typeof n&&null!==n&&"__gppCall"in n){var a=n.__gppCall;window.__gpp(a.command,(function(n,p){var s={__gppReturn:{returnValue:n,success:p,callId:a.callId}};e.source.postMessage(t?JSON.stringify(s):s,"*")}),"parameter"in a?a.parameter:null,"version"in a?a.version:"1.1")}},"__gpp"in window&&"function"==typeof window.__gpp||(window.__gpp=window.__gpp_stub,window.addEventListener("message",window.__gpp_msghandler,!1),window.__gpp_addFrame("__gppLocator"))}();var s=function(){var e=arguments;typeof window.__uspapi!==s&&setTimeout((function(){void 0!==window.__uspapi&&window.__uspapi.apply(window.__uspapi,e)}),500)};if(void 0===window.__uspapi){window.__uspapi=s;var i=setInterval((function(){p++,window.__uspapi===s&&p<3?console.warn("USP is not accessible"):clearInterval(i)}),6e3)}}function T(t){var m=/\bloc=([A-Z]{2})/.exec(t||"");if(!m||R.indexOf(m[1])>-1)L()}try{if(!window.fetch)return L();fetch("/cdn-cgi/trace",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(T).catch(function(){L()})}catch(e){L()}}();</script>
 
 <title>Snapdrop — Send Files Like AirDrop to Any Device, No App</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <meta name="theme-color" content="#3367d6">
 <meta name="color-scheme" content="dark light">
@@ -35,7 +35,7 @@
 <meta property="og:image:alt" content="Snapdrop">
 <link rel="stylesheet" type="text/css" href="/styles.css?v=c906b96e67">
 <link rel="stylesheet" type="text/css" href="/css/style.css?v=c1864a0d10">
-<link rel="stylesheet" href="/css/lw_p2p.css?v=c7e76ab708">
+<link rel="stylesheet" href="/css/lw_p2p.css?v=4fd5b7e6c5">
 <link rel="stylesheet" href="/css/lw_skin.css?v=4669131c95">
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lwTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
 <script src="/js/lw_theme.js?v=ea6e53a0f0" defer></script>
@@ -45,7 +45,7 @@
 if(/[?&]fx=0(&|$)/.test(q))o="0";if(/[?&]fx=1(&|$)/.test(q))o=null;if(o==="0")return;d.classList.add("lw-p2p-fx");
 addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-fx")})})();</script>
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" type="text/css" href="/css/promo_banner.css?v=373e408f31">
+<link rel="stylesheet" type="text/css" href="/css/promo_banner.css?v=2ffa0a86f4">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT7HYZWBL7"></script> 
 <script>
@@ -56,7 +56,7 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 	  gtag('config', 'G-ZT7HYZWBL7');
 </script>
 
-<script>document.documentElement.classList.add('lw_promo_on')</script><script src="/js/promo_banner.js?v=f4019d711d" defer></script>
+<script>document.documentElement.classList.add('lw_promo_on')</script><script src="/js/promo_banner.js?v=2b976fd7fb" defer></script>
 
 <script>
 if ('serviceWorker' in navigator) {
@@ -202,8 +202,8 @@ if ('serviceWorker' in navigator) {
  
 <script defer src="/js/jquery-3.7.1.min.js?v=fc9a93dd24"></script><script defer src="/scripts/network.js?v=f069cb0c5c"></script> 
 <script src="/js/lw_upload.js?v=00e5b0387a" type="module"></script> 
-<script src="/js/scripts.js?v=ea0acbe3e2" type="module"></script>
-<script src="/js/lw_p2p.js?v=fb75860313" type="module"></script>
+<script src="/js/scripts.js?v=c178ba14cd" type="module"></script>
+<script src="/js/lw_p2p.js?v=bc6f9be493" type="module"></script>
 <header class="row-reverse"> 
 	
 	<div class="lw-lp-slot" data-lw-lang-slot></div>
@@ -249,8 +249,9 @@ if ('serviceWorker' in navigator) {
   <div class="font-body2"><a class="blog-link" href="/blog/">Read the blog</a></div>
   <div class="font-body2"><a class="blog-link" href="/write-for-us">Write for Us</a></div>
   <div class="font-body2"><a class="blog-link" href="https://limewire.com/pricing?utm_source=snapdrop.net&amp;utm_medium=satellite&amp;utm_campaign=pricing&amp;utm_content=/&amp;referrer=tlza455s3j" target="_blank" rel="noopener">LimeWire Pricing</a></div>
-  <div class="font-body2 lw-foot-legal"><a class="blog-link" href="https://limewire.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> · <a class="blog-link" href="https://limewire.com/terms" target="_blank" rel="noopener">Terms of Use</a> · <a class="blog-link" href="https://limewire.com/dmca" target="_blank" rel="noopener">Report abuse</a> · <a class="blog-link" href="https://github.com/LimeWireOfficial/snapdrop.net" target="_blank" rel="noopener">Source code</a></div>
+  <div class="font-body2 lw-foot-legal"><a class="blog-link" href="/privacy/">Privacy Policy</a><span class="lw-consent-open" hidden> · <a class="blog-link" href="/privacy/#choices" onclick="window.__tcfapi('displayConsentUi',2,function(){});return false">Privacy settings</a></span> · <a class="blog-link" href="https://limewire.com/terms" target="_blank" rel="noopener">Terms of Use</a> · <a class="blog-link" href="https://limewire.com/dmca" target="_blank" rel="noopener">Report abuse</a> · <a class="blog-link" href="https://github.com/LimeWireOfficial/snapdrop.net" target="_blank" rel="noopener">Source code</a></div>
 </footer>
+<script src="/js/lw_consent.js?v=d4b863ba74" defer></script>
 
 
 <div class="lw-seo">
