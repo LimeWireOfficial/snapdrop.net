@@ -238,3 +238,6 @@ html.lw-p2p-fx .lw-p2p-alt { padding: 10px 12px 10px 16px; row-gap: 4px; }
 	
 	.lw-fall i { left: min(var(--x), calc(100% - 34px)); }
 }
+
+
+.qc-cmp2-publisher-logo-container a { color: #007a3d !important; text-decoration: underline; }
