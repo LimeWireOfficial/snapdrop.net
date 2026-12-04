@@ -156,6 +156,7 @@ html[data-theme="dark"] body .lw-seo a { color: #8ab4ff; }
 html[data-theme="dark"] body .lw-seo th, html[data-theme="dark"] body .lw-seo td { border-color: #263142; }
 html[data-theme="dark"] body .lw-seo th { background: #18202c; }
 html[data-theme="dark"] body .lw-seo .lw-note { color: #8a93a3; }
+html[data-theme="dark"] .lw-policy .lw-policy-date { color: #8a93a3; }
 @keyframes lw-p2p-flash-dark {
 	0% { background: #8ab4f8; transform: scale(1.18); }
 	30% { background: #8ab4f8; transform: scale(1); }
@@ -204,7 +205,7 @@ html.lw-p2p-fx body > footer { display: none; }
 	border-top: 1px solid rgba(15, 21, 30, .08);
 	font-size: 13px;
 	line-height: 1.6;
-	color: #888888;
+	color: #727272;
 }
 body .lw-seo .lw-end a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 html[data-theme="dark"] .lw-end { border-color: rgba(255, 255, 255, .08); color: #8a93a3; }
@@ -216,7 +217,7 @@ html[data-theme="dark"] body .lw-seo .lw-end a { color: inherit; }
 
 
 html.lw-p2p-fx .lw-p2p-alt { padding: 10px 12px 10px 16px; row-gap: 4px; }
-.lw-p2p-legal { font-size: 10.5px; color: #8a8a8a; }
+.lw-p2p-legal { font-size: 10.5px; color: #727272; }
 
 @media screen and (max-width: 480px) {
 	html.lw-p2p-fx .lw-p2p-alt {
