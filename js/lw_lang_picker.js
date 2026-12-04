@@ -189,6 +189,7 @@
        
       '.lw-lp--dark .lw-lp__btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}' +
       '.lw-lp--dark .lw-lp__btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}' +
+      '.lw-lp__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}' +
       '.lw-lp__btn{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(0,0,0,.12);' +
       'border-radius:999px;background:#fff;color:#111;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);' +
       'font:inherit;max-width:60vw}' +
@@ -285,12 +286,13 @@
     btn.type = "button";
     btn.className = "lw-lp__btn";
     btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-label", (LABEL[ui] || "Language") + ": " + now.name);
     btn.innerHTML = '<svg class="lw-lp__glb" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>' +
       '<path d="M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>' +
-      '<span class="lw-lp__now"></span><span class="lw-lp__code"></span>' +
+      '<span class="lw-lp__sr"></span><span class="lw-lp__now"></span><span class="lw-lp__code"></span>' +
       '<span class="lw-lp__car" aria-hidden="true">▾</span>';
+    
+    btn.querySelector(".lw-lp__sr").textContent = (LABEL[ui] || "Language") + ": ";
     btn.querySelector(".lw-lp__now").textContent = now.name;
     btn.querySelector(".lw-lp__code").textContent = now.code.toUpperCase();
 
@@ -341,14 +343,16 @@
       menu.hidden = true;
       var tog = native.toggle;
       if (tog && native.isCode) {
-        tog.setAttribute("aria-label", (LABEL[ui] || "Language") + ": " + now.name);
+        
+        tog.removeAttribute("aria-label");
         
 
         tog.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;text-transform:none">' +
           '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
           'stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>' +
           '<path d="M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>' +
-          '<span class="lw-lp__now"></span><span class="lw-lp__code"></span></span>';
+          '<span class="lw-lp__sr"></span><span class="lw-lp__now"></span><span class="lw-lp__code"></span></span>';
+        tog.querySelector(".lw-lp__sr").textContent = (LABEL[ui] || "Language") + ": ";
         tog.querySelector(".lw-lp__now").textContent = now.name;
         tog.querySelector(".lw-lp__code").textContent = now.code.toUpperCase();
       }

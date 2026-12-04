@@ -293,12 +293,14 @@ if ('serviceWorker' in navigator) {
 
   <h2>Direct transfer or a link?</h2>
   <table>
-    <tr><th></th><th>Direct transfer</th><th>Share link</th></tr>
-    <tr><td>Where the file goes</td><td>straight to the other device</td><td>uploaded to LimeWire</td></tr>
-    <tr><td>Both devices online</td><td>yes, at the same time</td><td>no, the link waits</td></tr>
-    <tr><td>Size</td><td>about 500 MB to a phone, a few GB to a computer</td><td>up to 10 GB without an account</td></tr>
-    <tr><td>How long it lasts</td><td>nothing is stored</td><td>3 days without an account</td></tr>
-    <tr><td>Account</td><td>not needed</td><td>not needed; an account keeps files longer</td></tr>
+    <thead><tr><td></td><th scope="col">Direct transfer</th><th scope="col">Share link</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Where the file goes</th><td>straight to the other device</td><td>uploaded to LimeWire</td></tr>
+    <tr><th scope="row">Both devices online</th><td>yes, at the same time</td><td>no, the link waits</td></tr>
+    <tr><th scope="row">Size</th><td>about 500 MB to a phone, a few GB to a computer</td><td>up to 10 GB without an account</td></tr>
+    <tr><th scope="row">How long it lasts</th><td>nothing is stored</td><td>3 days without an account</td></tr>
+    <tr><th scope="row">Account</th><td>not needed</td><td>not needed; an account keeps files longer</td></tr>
+    </tbody>
   </table>
   <p>
     Paid LimeWire plans raise link storage and daily traffic and are listed on the
@@ -537,6 +539,6 @@ if ('serviceWorker' in navigator) {
 </x-noscript>
 </noscript>
 
-<script src="/js/lw_lang_picker.js?v=777319d23e" defer></script>
+<script src="/js/lw_lang_picker.js?v=082f19de34" defer></script>
 </body>
 </html>
