@@ -1,6 +1,10 @@
 
 
 (function () {
+	
+
+	var ADS_ON = false;
+	if (!ADS_ON) return;
 	'use strict';
 
 	var CLIENT = 'ca-pub-6060266381293509';
