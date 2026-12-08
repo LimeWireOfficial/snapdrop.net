@@ -93,16 +93,43 @@
 		var mid = W / 2;
 		var out = { top: top };
 		out.left = { l: EDGE, r: mid - KEEP_OUT, h: H - top - EDGE };
-		var cards = document.querySelector('.lw-p2p-cards');
-		var cardsLeft = W - EDGE;
-		if (cards) {
-			var kids = cards.children;
-			var c = cards.getBoundingClientRect();
-			cardsLeft = c.left + (parseFloat(getComputedStyle(cards).paddingLeft) || 0);
-			for (var i = 0; i < kids.length; i++) cardsLeft = Math.min(cardsLeft, kids[i].getBoundingClientRect().left);
-		}
-		out.right = { l: mid + KEEP_OUT, r: cardsLeft - EDGE, h: H - top - EDGE };
+		out.right = { l: mid + KEEP_OUT, r: W - EDGE, h: H - top - EDGE };
 		return out;
+	}
+
+	
+
+	var APP = '.lw-p2p-cards > *, .lw-lp__hint, .lw-p2p-peer';
+	var ads = [];
+	function guard() {
+		var els = document.querySelectorAll(APP), rects = [];
+		for (var i = 0; i < els.length; i++) {
+			var r = els[i].getBoundingClientRect();
+			if (r.width && r.height && getComputedStyle(els[i]).visibility !== 'hidden') rects.push(r);
+		}
+		ads.forEach(function (box) {
+			var a = box.getBoundingClientRect(), hit = false;
+			for (var k = 0; k < rects.length && !hit; k++) {
+				var c = rects[k];
+				hit = a.left < c.right + EDGE && a.right > c.left - EDGE && a.top < c.bottom + EDGE && a.bottom > c.top - EDGE;
+			}
+			box.style.visibility = hit ? 'hidden' : '';
+		});
+	}
+	var queued = false;
+	function guardSoon() {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(function () { queued = false; guard(); });
+	}
+	function watchApp() {
+		new MutationObserver(guardSoon).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+		 
+		document.addEventListener('animationend', guardSoon, true);
+		document.addEventListener('transitionend', guardSoon, true);
+		window.addEventListener('scroll', guardSoon, { passive: true });
+		window.addEventListener('resize', guardSoon);
+		guardSoon();
 	}
 
 	var rails = [];
@@ -125,6 +152,7 @@
 			box.appendChild(ins);
 			document.body.appendChild(box);
 			rails.push({ box: box, side: side, w: size[0], h: size[1] });
+			ads.push(box);
 			request(ins);
 		});
 	}
@@ -138,7 +166,7 @@
 			var zone = z[r.side];
 			var left = parseFloat(r.box.style.left);
 			var fits = left >= zone.l - 0.5 && left + r.w <= zone.r + 0.5 && r.h <= zone.h + 0.5;
-			if (!fits) r.box.remove();
+			if (!fits) { r.box.remove(); ads.splice(ads.indexOf(r.box), 1); }
 			return fits;
 		});
 	}
@@ -158,11 +186,12 @@
 		var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px');
 		box.appendChild(ins);
 		var gone = false;
+		
+
 		function drop() {
 			if (gone) return;
 			gone = true;
-			box.remove();
-			dropStripRoom();
+			box.style.display = 'none';
 		}
 		function place() {
 			if (gone) return;
@@ -179,6 +208,7 @@
 		}).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
 		onBlocked.push(drop);
 		document.body.appendChild(box);
+		ads.push(box);
 		place();
 		if (window.ResizeObserver) {
 			var ro = new ResizeObserver(place);
@@ -195,10 +225,12 @@
 	function start() {
 		if (!root.classList.contains('lw-p2p-fx')) { dropStripRoom(); return; }
 		placeStrip();
-		if (!wide || !wide.matches) return;
-		placeRails();
-		var t;
-		window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(recheck, 150); });
+		if (wide && wide.matches) {
+			placeRails();
+			var t;
+			window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { recheck(); guardSoon(); }, 150); });
+		}
+		if (ads.length) watchApp();
 	}
 	function whenIdle() {
 		if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 3000 });
