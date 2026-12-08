@@ -35,7 +35,7 @@
 <meta property="og:image:alt" content="Snapdrop">
 <link rel="stylesheet" type="text/css" href="/styles.css?v=c906b96e67">
 <link rel="stylesheet" type="text/css" href="/css/style.css?v=08cff53c57">
-<link rel="stylesheet" href="/css/lw_p2p.css?v=de77df2dd1">
+<link rel="stylesheet" href="/css/lw_p2p.css?v=cfc860a37a">
 <link rel="stylesheet" href="/css/lw_skin.css?v=61b22ab53e">
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lwTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
 <script src="/js/lw_theme.js?v=ea6e53a0f0" defer></script>
@@ -44,6 +44,10 @@
 (function(){var d=document.documentElement,q=location.search,o=null;try{o=localStorage.getItem("lwP2pFx")}catch(e){}
 if(/[?&]fx=0(&|$)/.test(q))o="0";if(/[?&]fx=1(&|$)/.test(q))o=null;if(o==="0")return;d.classList.add("lw-p2p-fx");
 addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-fx")})})();</script>
+<script>
+
+(function(){var d=document.documentElement,w=innerWidth;if(!d.classList.contains("lw-p2p-fx")||innerHeight<700)return;
+if(w>=1200&&matchMedia("(pointer: fine)").matches)return;d.classList.add(w>=768?"lw-adm-l":"lw-adm")})();</script>
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" type="text/css" href="/css/promo_banner.css?v=2ffa0a86f4">
 
@@ -534,7 +538,7 @@ if ('serviceWorker' in navigator) {
   </symbol>
 </svg>
 
-<script src="/js/lw_adsense.js?v=0034e9a5c3" defer></script>
+<script src="/js/lw_adsense.js?v=640023d2f0" defer></script>
 
 <noscript>
 <x-noscript class="full center column">
