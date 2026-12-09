@@ -14,7 +14,9 @@
 
     bn: "বাংলা", fa: "فارسی", ur: "اردو", he: "עברית",
     sv: "Svenska", ms: "Bahasa Melayu", fil: "Filipino", ta: "தமிழ்",
-    mr: "मराठी", te: "తెలుగు", el: "Ελληνικά", ro: "Română", cs: "Čeština"
+    mr: "मराठी", te: "తెలుగు", el: "Ελληνικά", ro: "Română", cs: "Čeština",
+    ru: "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+    uk: "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"
   };
   var OFFER = {
     ar: "متوفر بالعربية", de: "Auf Deutsch ansehen", es: "Ver en español",
@@ -27,14 +29,18 @@
     he: "צפה בעברית", sv: "Visa på svenska",
     ms: "Lihat dalam Bahasa Melayu", fil: "Tingnan sa Filipino",
     ta: "தமிழில் காண்க", mr: "मराठीत पाहा", te: "తెలుగులో చూడండి",
-    el: "Δείτε στα ελληνικά", ro: "Vezi în română", cs: "Zobrazit česky"
+    el: "Δείτε στα ελληνικά", ro: "Vezi în română", cs: "Zobrazit česky",
+    ru: "\u0421\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u043f\u043e-\u0440\u0443\u0441\u0441\u043a\u0438",
+    uk: "\u041f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u0443\u0442\u0438 \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u043e\u044e"
   };
   var LABEL = { ar: "اللغة", de: "Sprache", es: "Idioma", fr: "Langue", id: "Bahasa",
     it: "Lingua", ja: "言語", ko: "언어", pt: "Idioma", th: "ภาษา",
     tr: "Dil", zh: "语言", en: "Language", bn: "ভাষা", fa: "زبان", ur: "زبان",
     he: "שפה", sv: "Språk", ms: "Bahasa", fil: "Wika", ta: "மொழி",
     mr: "भाषा", te: "భాష", el: "Γλώσσα", ro: "Limba", cs: "Jazyk",
-    hi: "भाषा", vi: "Ngôn ngữ", pl: "Język", nl: "Taal" };
+    hi: "भाषा", vi: "Ngôn ngữ", pl: "Język", nl: "Taal",
+    ru: "\u042f\u0437\u044b\u043a",
+    uk: "\u041c\u043e\u0432\u0430" };
    
   var ORDER = {
     "sharedrop.io": "en id es pt ar tr fr zh de th it pl vi ja bn nl ms ko ur cs hi el sv ro he fa mr ta te fil",
