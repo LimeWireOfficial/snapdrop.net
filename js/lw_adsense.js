@@ -33,12 +33,21 @@
 		(window.adsbygoogle = window.adsbygoogle || []).push({});
 	}
 
+	
+
+	var ADTEST = false;
+	try {
+		if (/(^|[#&])adtest\b/.test(location.hash)) sessionStorage.setItem('lwAdtest', '1');
+		ADTEST = sessionStorage.getItem('lwAdtest') === '1';
+	} catch (e) { ADTEST = /(^|[#&])adtest\b/.test(location.hash); }
+
 	function makeIns(style) {
 		var ins = document.createElement('ins');
 		ins.className = 'adsbygoogle';
 		ins.style.cssText = style;
 		ins.setAttribute('data-ad-client', CLIENT);
 		ins.setAttribute('data-ad-slot', SLOT);
+		if (ADTEST) ins.setAttribute('data-adtest', 'on');
 		return ins;
 	}
 
