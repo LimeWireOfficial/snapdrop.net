@@ -188,7 +188,8 @@
 		var stage = document.querySelector('.lw-p2p-stage');
 		var bar = document.querySelector('.lw-p2p-bar');
 		if (!stage || !bar) { dropStripRoom(); return; }
-		var size = big ? [728, 90] : [320, 50];
+		var tall = !big && window.matchMedia && window.matchMedia('(max-width: 767px) and (min-height: 780px)').matches;
+		var size = big ? [728, 90] : tall ? [320, 100] : [320, 50];
 		var box = document.createElement('div');
 		box.className = 'lw-adsense-strip';
 		box.style.cssText = 'position:absolute;z-index:1002;overflow:hidden;width:' + size[0] + 'px;height:' + size[1] + 'px';

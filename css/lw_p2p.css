@@ -831,3 +831,7 @@ html.lw-p2p-fx body > footer .lw-foot-about { opacity: .9; }
 
 html.lw-p2p-fx.lw-adm:not(.lw-p2p-carded) .lw-p2p-bar { margin-top: 66px; }
 html.lw-p2p-fx.lw-adm-l:not(.lw-p2p-carded) .lw-p2p-bar { margin-top: 106px; }
+
+@media (max-width: 767px) and (min-height: 780px) {
+	html.lw-p2p-fx.lw-adm:not(.lw-p2p-carded) .lw-p2p-bar { margin-top: 116px; }
+}
