@@ -41,12 +41,25 @@
 		ADTEST = sessionStorage.getItem('lwAdtest') === '1';
 	} catch (e) { ADTEST = /(^|[#&])adtest\b/.test(location.hash); }
 
-	function makeIns(style) {
+	
+
+	var STRIP_AB = { a: { slot: '3596646291', size: [320, 50] }, b: { slot: '7052996375', size: [320, 100] } };
+	function stripArm() {
+		var m = /(^|[#&])adarm=([ab])\b/.exec(location.hash);
+		try {
+			var arm = m ? m[2] : localStorage.getItem('lwAdArm');
+			if (arm !== 'a' && arm !== 'b') arm = Math.random() < 0.5 ? 'a' : 'b';
+			localStorage.setItem('lwAdArm', arm);
+			return arm;
+		} catch (e) { return m ? m[2] : 'b'; }
+	}
+
+	function makeIns(style, slot) {
 		var ins = document.createElement('ins');
 		ins.className = 'adsbygoogle';
 		ins.style.cssText = style;
 		ins.setAttribute('data-ad-client', CLIENT);
-		ins.setAttribute('data-ad-slot', SLOT);
+		ins.setAttribute('data-ad-slot', slot || SLOT);
 		if (ADTEST) ins.setAttribute('data-adtest', 'on');
 		return ins;
 	}
@@ -189,11 +202,12 @@
 		var bar = document.querySelector('.lw-p2p-bar');
 		if (!stage || !bar) { dropStripRoom(); return; }
 		var tall = !big && window.matchMedia && window.matchMedia('(max-width: 767px) and (min-height: 780px)').matches;
-		var size = big ? [728, 90] : tall ? [320, 100] : [320, 50];
+		var arm = tall ? STRIP_AB[stripArm()] : null;
+		var size = big ? [728, 90] : arm ? arm.size : [320, 50];
 		var box = document.createElement('div');
 		box.className = 'lw-adsense-strip';
 		box.style.cssText = 'position:absolute;z-index:1002;overflow:hidden;width:' + size[0] + 'px;height:' + size[1] + 'px';
-		var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px');
+		var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px', arm && arm.slot);
 		box.appendChild(ins);
 		var gone = false;
 		
