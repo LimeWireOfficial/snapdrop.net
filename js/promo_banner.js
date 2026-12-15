@@ -57,7 +57,7 @@
 
 	var COUNTRY_KEY = 'lw_promo_country';
 	var GEO_TIMEOUT = 1500;
-	var GAME = 'https://simposter.limewire.com/';
+	var GAME = 'https://simposter.ai/';
 	 
 	var GAME_LANGS = ['ar', 'bn', 'de', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt',
 		'ru', 'th', 'tr', 'vi', 'zh'];
