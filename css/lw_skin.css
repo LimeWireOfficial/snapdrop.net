@@ -222,7 +222,8 @@ html.lw-p2p-fx .lw-p2p-alt { padding: 10px 12px 10px 16px; row-gap: 4px; }
 @media screen and (max-width: 480px) {
 	html.lw-p2p-fx .lw-p2p-alt {
 		display: grid;
-		grid-template-columns: 1fr auto;
+		
+		grid-template-columns: minmax(96px, 1fr) auto;
 		grid-template-areas: "title btn" "folder btn" "legal legal";
 		align-items: center;
 		column-gap: 12px;
@@ -233,6 +234,8 @@ html.lw-p2p-fx .lw-p2p-alt { padding: 10px 12px 10px 16px; row-gap: 4px; }
 	.lw-p2p-alt-text { grid-area: title; }
 	.lw-p2p-alt-text span { display: none; }
 	html.lw-p2p-fx .lw-p2p-alt .upload_main { grid-area: btn; padding: 10px 18px; }
+	html.lw-p2p-fx .lw-p2p-alt .upload_main,
+	html.lw-p2p-fx .lw-p2p-alt .upload_main .um_label { white-space: normal; text-align: center; }
 	html.lw-p2p-fx .lw-p2p-alt .or_upload_folder { grid-area: folder; justify-self: start; }
 	.lw-p2p-legal { grid-area: legal; margin-top: 8px; }
 	
