@@ -244,3 +244,6 @@ html.lw-p2p-fx .lw-p2p-alt { padding: 10px 12px 10px 16px; row-gap: 4px; }
 
 
 .qc-cmp2-publisher-logo-container a { color: #007a3d !important; text-decoration: underline; }
+
+
+@media (max-width:640px){.lw-seo :is(th,td):first-child{overflow-wrap:break-word}}
