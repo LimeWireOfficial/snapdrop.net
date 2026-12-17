@@ -6,55 +6,6 @@
 	 
 	var SITE = 'snapdrop';
 	var UTM_SOURCE = 'sd';
-	var A2A_COPY = {"en": ["Live in the U.S.? Send money home for less.", "$0 transfer fee", "Save now", "Family in the U.S.? Help them cut transfer costs."], "es": ["¿Vives en EE. UU.? Envía dinero a casa por menos.", "$0 de comisión por envío", "Ahorra ya", "¿Familia en EE. UU.? Que paguen menos al enviarte dinero."], "ar": ["تعيش في أمريكا؟ خفّض تكلفة إرسال المال إلى أهلك.", "رسوم تحويل $0", "وفّر الآن", "عائلتك في أمريكا؟ ساعدهم على خفض تكلفة التحويل."], "bn": ["যুক্তরাষ্ট্রে থাকেন? বাড়িতে টাকা পাঠানোর খরচ কমান।", "$0 ট্রান্সফার ফি", "সাশ্রয় করুন", "পরিবার যুক্তরাষ্ট্রে? টাকা পাঠানোর খরচ কমাতে সাহায্য করুন।"], "de": ["In den USA? Günstiger Geld nach Hause senden.", "0 $ Überweisungsgebühr", "Jetzt sparen", "Familie in den USA? Günstiger Geld an Sie senden."], "fa": ["در آمریکا زندگی می‌کنید؟ هزینه فرستادن پول به خانواده را کم کنید.", "کارمزد انتقال $0", "صرفه‌جویی کنید", "خانواده‌تان در آمریکاست؟ هزینه انتقال پول را کم کنند."], "fr": ["Vous vivez aux USA ? Envoyez au pays moins cher.", "0 $ de frais d’envoi", "Économisez", "Famille aux USA ? Moins de frais sur leurs envois."], "hi": ["अमेरिका में रहते हैं? घर पैसे भेजने का खर्च घटाएँ।", "$0 ट्रांसफ़र शुल्क", "बचत करें", "परिवार अमेरिका में है? उन्हें भेजने का खर्च घटाने में मदद करें।"], "id": ["Tinggal di AS? Hemat biaya kirim uang ke keluarga.", "Biaya transfer $0", "Hemat sekarang", "Keluarga di AS? Bantu mereka hemat biaya kirim."], "it": ["Vivi negli USA? Spendi meno per mandare soldi a casa.", "$0 di commissione", "Risparmia", "Famiglia negli USA? Spendano meno per mandarti soldi."], "ja": ["米国にお住まいですか？家族への送金コストを節約。", "送金手数料 $0", "今すぐ節約", "ご家族が米国に？送金コストの節約をお手伝い。"], "ko": ["미국에 사시나요? 가족에게 보내는 송금 비용을 줄이세요.", "송금 수수료 $0", "지금 절약", "가족이 미국에 있나요? 송금 비용을 줄여 보세요."], "nl": ["Woon je in de VS? Stuur goedkoper geld naar huis.", "$0 transferkosten", "Bespaar nu", "Familie in de VS? Help ze besparen op transfers."], "pl": ["Mieszkasz w USA? Płać mniej za przelewy do rodziny.", "$0 opłaty za przelew", "Oszczędzaj", "Rodzina w USA? Niech płaci mniej za przelewy."], "pt": ["Mora nos EUA? Pague menos para enviar dinheiro à família.", "Taxa de envio $0", "Economize", "Família nos EUA? Que paguem menos ao enviar dinheiro."], "th": ["อยู่ในสหรัฐฯ? ส่งเงินกลับบ้านให้ถูกลง", "ค่าธรรมเนียมโอน $0", "ประหยัดเลย", "ครอบครัวอยู่ในสหรัฐฯ? ช่วยให้ส่งเงินถูกลง"], "tr": ["ABD’de mi yaşıyorsunuz? Ailenize ucuza para gönderin.", "$0 transfer ücreti", "Tasarruf et", "Aileniz ABD’de mi? Daha ucuza göndermelerine yardım edin."], "vi": ["Sống ở Mỹ? Giảm chi phí gửi tiền về nhà.", "Phí chuyển $0", "Tiết kiệm ngay", "Gia đình ở Mỹ? Giúp họ giảm phí gửi tiền."], "zh": ["住在美国？给家人汇款更省钱。", "转账手续费 $0", "立即省钱", "家人在美国？帮他们省下汇款成本。"], "cs": ["Žijete v USA? Posílejte peníze rodině levněji.", "Poplatek za převod $0", "Ušetřete", "Rodina v USA? Ať vám posílá peníze levněji."], "ru": ["\u0416\u0438\u0432\u0435\u0442\u0435 \u0432 \u0421\u0428\u0410? \u041e\u0442\u043f\u0440\u0430\u0432\u043b\u044f\u0439\u0442\u0435 \u0434\u0435\u043d\u044c\u0433\u0438 \u0434\u043e\u043c\u043e\u0439 \u0434\u0435\u0448\u0435\u0432\u043b\u0435.", "\u041a\u043e\u043c\u0438\u0441\u0441\u0438\u044f \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434 $0", "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0441\u0435\u0439\u0447\u0430\u0441", "\u0421\u0435\u043c\u044c\u044f \u0432 \u0421\u0428\u0410? \u041f\u043e\u043c\u043e\u0433\u0438\u0442\u0435 \u0438\u043c \u0441\u043d\u0438\u0437\u0438\u0442\u044c \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b."], "uk": ["\u0416\u0438\u0432\u0435\u0442\u0435 \u0443 \u0421\u0428\u0410? \u041d\u0430\u0434\u0441\u0438\u043b\u0430\u0439\u0442\u0435 \u0433\u0440\u043e\u0448\u0456 \u0434\u043e\u0434\u043e\u043c\u0443 \u0434\u0435\u0448\u0435\u0432\u0448\u0435.", "\u041a\u043e\u043c\u0456\u0441\u0456\u044f \u0437\u0430 \u043f\u0435\u0440\u0435\u043a\u0430\u0437 $0", "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438 \u0437\u0430\u0440\u0430\u0437", "\u0420\u043e\u0434\u0438\u043d\u0430 \u0443 \u0421\u0428\u0410? \u0414\u043e\u043f\u043e\u043c\u043e\u0436\u0456\u0442\u044c \u0457\u043c \u0437\u043c\u0435\u043d\u0448\u0438\u0442\u0438 \u0432\u0438\u0442\u0440\u0430\u0442\u0438 \u043d\u0430 \u043f\u0435\u0440\u0435\u043a\u0430\u0437\u0438."]};
-	var A2A_KEY = 'lw_promo_us';
-	var A2A_COUNTRIES = ['MX', 'DO', 'GT', 'HN', 'IN', 'PH', 'CN', 'JM', 'HT', 'NG', 'GH', 'KE'];
-	var partnerChoice = null;
-
-	function partnerVariant(country) {
-		if (country !== 'US' && A2A_COUNTRIES.indexOf(country) < 0) return 'not_enrolled';
-		if (partnerChoice) return partnerChoice;
-		try {
-			var saved = window.localStorage.getItem(A2A_KEY);
-			partnerChoice = saved === 'a2a' || saved === 'control' ? saved :
-				(Math.random() < 0.5 ? 'a2a' : 'control');
-			window.localStorage.setItem(A2A_KEY, partnerChoice);
-		} catch (error) {
-			console.warn('Partner promotion assignment could not be saved', error);
-			partnerChoice = 'control';
-		}
-		return partnerChoice;
-	}
-
-	function partnerOffer(country, page) {
-		var locale = A2A_COPY[page] ? page : 'en';
-		var source = 'page';
-		if (country === 'US' && page === 'en') {
-			var languages = navigator.languages || [navigator.language || 'en'];
-			for (var i = 0; i < languages.length; i++) {
-				var base = languages[i].toLowerCase().split('-')[0];
-				if (A2A_COPY[base]) {
-					locale = base;
-					source = locale === page ? 'page' : 'browser';
-					break;
-				}
-			}
-		}
-		var corridor = A2A_COUNTRIES.indexOf(country) >= 0 ? country.toLowerCase() : '';
-		var role = country === 'US' ? 'sender' : 'recipient';
-		var creative = 'a2a_' + role + '_' + locale + '_' + (corridor || 'all') + '_v4';
-		
-		var path = locale !== 'en' && locale !== 'cs' ? '/' + locale : '';
-		return {
-			locale: locale, country: country, source: source, variant: 'a2a',
-			experiment: 'a2a', role: role, creative: creative,
-			copy: [A2A_COPY[locale][role === 'sender' ? 0 : 3], A2A_COPY[locale][1], A2A_COPY[locale][2]],
-			href: 'https://limewire.com' + path + '/tools/remittance-fee-calculator' +
-				'?utm_source=' + UTM_SOURCE + '&utm_medium=banner&utm_campaign=a2a_2026q4' +
-				'&utm_content=' + creative + (corridor ? '&c=' + corridor : '')
-		};
-	}
-
 	var COUNTRY_KEY = 'lw_promo_country';
 	var GEO_TIMEOUT = 1500;
 	var GAME = 'https://simposter.ai/';
@@ -64,17 +15,8 @@
 
 	
 
-	var VARIANT_KEY = 'lw_promo_v';
-	var chosen = null;
 	function variant() {
-		if (chosen) return chosen;
-		var v = null;
-		try { v = window.localStorage.getItem(VARIANT_KEY); } catch (e) {}
-		if (v !== 'find' && v !== 'blend') {
-			v = Math.random() < 0.5 ? 'find' : 'blend';
-			try { window.localStorage.setItem(VARIANT_KEY, v); } catch (e) {}
-		}
-		return (chosen = v);
+		return 'blend';
 	}
 
 	function gameUrl(locale, v) {
@@ -350,9 +292,9 @@
 
 		var promotion = {
 			site: SITE,
-			promotion_id: info.variant === 'a2a' ? 'a2a' : 'whos_the_bot',
-			promotion_name: info.variant === 'a2a' ? 'A2A' : "Who's the Bot",
-			creative_id: info.creative || 'wtb_' + info.variant + '_' + info.locale,
+			promotion_id: 'whos_the_bot',
+			promotion_name: "Who's the Bot",
+			creative_id: 'wtb_' + info.variant + '_' + info.locale,
 			creative_name: 'top_banner_' + info.variant + '_' + info.locale,
 			creative_slot: 'promo_top'
 		};
@@ -368,8 +310,6 @@
 			creative_slot: promotion.creative_slot,
 			promo_locale: info.locale,
 			promo_variant: info.variant,
-			partner_variant: info.experiment,
-			promo_role: info.role,
 			promo_country: info.country || 'unknown',
 			promo_locale_source: info.source || 'country',
 			items: [{
@@ -451,47 +391,7 @@
 			var creative = CREATIVES[locale];
 			var v = variant();
 			if (!banner.parentNode) return;
-			info = {
-				locale: locale, country: pick.country, source: pick.from, variant: v,
-				experiment: partnerVariant(pick.country)
-			};
-
-			if (info.experiment === 'a2a') {
-				info = partnerOffer(pick.country, page || locale);
-				banner.classList.add('lw_promo_a2a');
-				banner.setAttribute('aria-label', 'A2A');
-				banner.setAttribute('data-variant', 'a2a');
-				banner.setAttribute('dir', info.locale === 'ar' || info.locale === 'fa' ? 'rtl' : 'ltr');
-				link.href = info.href;
-				link.lang = info.locale;
-				link.setAttribute('rel', 'sponsored noopener noreferrer');
-				
-
-				link.innerHTML =
-					'<span class="lw_a2a_body"><span class="lw_a2a_head">' +
-						'<svg class="lw_a2a_flag" viewBox="0 0 22 15" aria-hidden="true" focusable="false">' +
-							'<rect width="22" height="15" rx="2" fill="#fff"/>' +
-							'<path stroke="#B22234" stroke-width="1.16" d="M0 .58h22M0 2.9h22M0 5.22h22M0 7.54h22M0 9.86h22M0 12.18h22M0 14.42h22"/>' +
-							'<path fill="#3C3B6E" d="M2 0h7v8.1H0V2a2 2 0 0 1 2-2Z"/>' +
-							'<path fill="#fff" d="M1.6 1.6h.9v.9h-.9zM4 1.6h.9v.9H4zM6.4 1.6h.9v.9h-.9zM2.8 3.6h.9v.9h-.9zM5.2 3.6h.9v.9h-.9zM1.6 5.6h.9v.9h-.9zM4 5.6h.9v.9H4zM6.4 5.6h.9v.9h-.9z"/>' +
-						'</svg>' +
-						'<b class="lw_a2a_brand" lang="en" dir="ltr">A2A Bank</b>' +
-						'<span class="lw_a2a_disc"></span></span>' +
-						'<span class="lw_a2a_sep" aria-hidden="true"></span>' +
-						'<span class="lw_a2a_copy"><span class="lw_promo_text"></span>' +
-							'<span class="lw_a2a_badge"></span></span></span>' +
-					'<span class="lw_promo_cta"><span class="lw_promo_cta_label"></span>' +
-						'<span class="lw_a2a_arrow" aria-hidden="true"></span></span>';
-				var hook = /^[^?\uFF1F\u061F]*[?\uFF1F\u061F]/.exec(info.copy[0]);
-				paintCopy(link.querySelector('.lw_promo_text'), { text: info.copy[0], hi: hook ? hook[0] : '' });
-				link.querySelector('.lw_a2a_badge').textContent = info.copy[1];
-				link.querySelector('.lw_a2a_disc').textContent = '\u00B7 ' + info.copy[1].split(' \u00B7 ')[0];
-				link.querySelector('.lw_promo_cta_label').textContent = info.copy[2];
-				link.querySelector('.lw_a2a_arrow').textContent = info.locale === 'ar' || info.locale === 'fa' ? ' \u2190' : ' \u2192';
-				banner.querySelector('.lw_promo_close').setAttribute('aria-label', CLOSE[info.locale] || CLOSE.en);
-				banner.classList.add('lw_promo_ready');
-				return;
-			}
+			info = { locale: locale, country: pick.country, source: pick.from, variant: v };
 
 			link.href = gameUrl(locale, v);
 			link.lang = locale;
