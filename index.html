@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<script>!function(){var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"],Y={ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"};g("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:R,wait_for_update:2000});g("consent","default",Y);g("set","ads_data_redaction",!0);var t=Date.now();function v(x){return x?"granted":"denied"}function A(){if(typeof w.__tcfapi!=="function"){if(Date.now()-t<1e4)setTimeout(A,100);return}try{w.__tcfapi("addEventListener",2,function(d,ok){if(!ok||!d||(d.eventStatus!=="tcloaded"&&d.eventStatus!=="useractioncomplete"))return;if(d.gdprApplies===!1)return g("consent","update",Y);var c=d.purpose&&d.purpose.consents||{},s=!!c[1];g("consent","update",{ad_storage:v(s),ad_user_data:v(s&&c[7]),ad_personalization:v(s&&c[3]&&c[4]),analytics_storage:v(s&&(c[8]||c[9]))});if(s&&(c[8]||c[9])&&!P&&S()){P=1;g("event","page_view")}})}catch(e){}}var P=0;function S(){try{return w.performance.getEntriesByType("resource").some(function(e){return/\/g\/collect\?.*en=page_view/.test(e.name)})}catch(e){return!1}}A()}();
-!function(){var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"];function L(){var e=window.location.hostname.replace(/^www\./,""),t=document.createElement("script"),n=document.getElementsByTagName("script")[0],a="https://cmp.inmobi.com".concat("/choice/","xU6SVDXWX-PW6","/",e,"/choice.js?tag_version=V3"),p=0;t.async=!0,t.type="text/javascript",t.src=a,n.parentNode.insertBefore(t,n),function(){for(var e,t="__tcfapiLocator",n=[],a=window;a;){try{if(a.frames[t]){e=a;break}}catch(e){}if(a===window.top)break;a=a.parent}e||(!function e(){var n=a.document,p=!!a.frames[t];if(!p)if(n.body){var s=n.createElement("iframe");s.style.cssText="display:none",s.name=t,n.body.appendChild(s)}else setTimeout(e,5);return!p}(),a.__tcfapi=function(){var e,t=arguments;if(!t.length)return n;if("setGdprApplies"===t[0])t.length>3&&2===t[2]&&"boolean"==typeof t[3]&&(e=t[3],"function"==typeof t[2]&&t[2]("set",!0));else if("ping"===t[0]){var a={gdprApplies:e,cmpLoaded:!1,cmpStatus:"stub"};"function"==typeof t[2]&&t[2](a)}else"init"===t[0]&&"object"==typeof t[3]&&(t[3]=Object.assign(t[3],{tag_version:"V3"})),n.push(t)},a.addEventListener("message",(function(e){var t="string"==typeof e.data,n={};try{n=t?JSON.parse(e.data):e.data}catch(e){}var a=n.__tcfapiCall;a&&window.__tcfapi(a.command,a.version,(function(n,p){var s={__tcfapiReturn:{returnValue:n,success:p,callId:a.callId}};t&&(s=JSON.stringify(s)),e&&e.source&&e.source.postMessage&&e.source.postMessage(s,"*")}),a.parameter)}),!1))}(),function(){const e=["2:tcfeuv2","6:uspv1","7:usnatv1","8:usca","9:usvav1","10:uscov1","11:usutv1","12:usctv1"];window.__gpp_addFrame=function(e){if(!window.frames[e])if(document.body){var t=document.createElement("iframe");t.style.cssText="display:none",t.name=e,document.body.appendChild(t)}else window.setTimeout(window.__gpp_addFrame,10,e)},window.__gpp_stub=function(){var t=arguments;if(__gpp.queue=__gpp.queue||[],__gpp.events=__gpp.events||[],!t.length||1==t.length&&"queue"==t[0])return __gpp.queue;if(1==t.length&&"events"==t[0])return __gpp.events;var n=t[0],a=t.length>1?t[1]:null,p=t.length>2?t[2]:null;if("ping"===n)a({gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}},!0);else if("addEventListener"===n){"lastId"in __gpp||(__gpp.lastId=0),__gpp.lastId++;var s=__gpp.lastId;__gpp.events.push({id:s,callback:a,parameter:p}),a({eventName:"listenerRegistered",listenerId:s,data:!0,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}}},!0)}else if("removeEventListener"===n){for(var i=!1,o=0;o<__gpp.events.length;o++)if(__gpp.events[o].id==p){__gpp.events.splice(o,1),i=!0;break}a({eventName:"listenerRemoved",listenerId:p,data:i,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}}},!0)}else"hasSection"===n?a(!1,!0):"getSection"===n||"getField"===n?a(null,!0):__gpp.queue.push([].slice.apply(t))},window.__gpp_msghandler=function(e){var t="string"==typeof e.data;try{var n=t?JSON.parse(e.data):e.data}catch(e){n=null}if("object"==typeof n&&null!==n&&"__gppCall"in n){var a=n.__gppCall;window.__gpp(a.command,(function(n,p){var s={__gppReturn:{returnValue:n,success:p,callId:a.callId}};e.source.postMessage(t?JSON.stringify(s):s,"*")}),"parameter"in a?a.parameter:null,"version"in a?a.version:"1.1")}},"__gpp"in window&&"function"==typeof window.__gpp||(window.__gpp=window.__gpp_stub,window.addEventListener("message",window.__gpp_msghandler,!1),window.__gpp_addFrame("__gppLocator"))}();var s=function(){var e=arguments;typeof window.__uspapi!==s&&setTimeout((function(){void 0!==window.__uspapi&&window.__uspapi.apply(window.__uspapi,e)}),500)};if(void 0===window.__uspapi){window.__uspapi=s;var i=setInterval((function(){p++,window.__uspapi===s&&p<3?console.warn("USP is not accessible"):clearInterval(i)}),6e3)}}function T(c){if(!c||c==="XX"||c==="T1"||R.indexOf(c)>-1)L()}var k=/(?:^|;\s*)lw_cc=([A-Z0-9]{2})/.exec(document.cookie);if(k)return T(k[1]);try{if(!window.fetch)return L();fetch("/cdn-cgi/trace",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/\bloc=([A-Z0-9]{2})/.exec(t||"");T(m&&m[1])}).catch(function(){L()})}catch(e){L()}}();</script>
+<script>!function(){var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"],Y={ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"};g("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:R,wait_for_update:2000});g("consent","default",Y);g("set","ads_data_redaction",!0);var t=Date.now();function v(x){return x?"granted":"denied"}function A(){if(typeof w.__tcfapi!=="function"){if(Date.now()-t<1e4)setTimeout(A,100);return}try{w.__tcfapi("addEventListener",2,function(d,ok){if(!ok||!d||(d.eventStatus!=="tcloaded"&&d.eventStatus!=="useractioncomplete"))return;if(d.gdprApplies===!1)return g("consent","update",Y);var c=d.purpose&&d.purpose.consents||{},s=!!c[1];g("consent","update",{ad_storage:v(s),ad_user_data:v(s&&c[7]),ad_personalization:v(s&&c[3]&&c[4]),analytics_storage:v(s&&(c[8]||c[9]))});if(s&&(c[8]||c[9])&&!P&&S()){P=1;g("event","page_view")}})}catch(e){}}var P=0;function S(){try{return w.performance.getEntriesByType("resource").some(function(e){return/\/g\/collect\?.*en=page_view/.test(e.name)})}catch(e){return!1}}A()}();</script>
 
 <title>Snapdrop — Send Files Like AirDrop to Any Device, No App</title>
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -33,10 +32,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Snapdrop — Send Files Like AirDrop to Any Device, No App">
-<link rel="stylesheet" type="text/css" href="/styles.css?v=c906b96e67">
-<link rel="stylesheet" type="text/css" href="/css/style.css?v=08cff53c57">
-<link rel="stylesheet" href="/css/lw_p2p.css?v=ee6450aaaa">
-<link rel="stylesheet" href="/css/lw_skin.css?v=4e6ed94252">
+<link rel="stylesheet" href="/css/bundle-d69c4a5a75.css?v=d69c4a5a75">
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("lwTheme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
 <script src="/js/lw_theme.js?v=ea6e53a0f0" defer></script>
 <script>
@@ -49,7 +45,6 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 (function(){var d=document.documentElement,w=innerWidth;if(!d.classList.contains("lw-p2p-fx")||innerHeight<700)return;
 if(w>=1200&&matchMedia("(pointer: fine)").matches)return;d.classList.add(w>=768?"lw-adm-l":"lw-adm")})();</script>
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" type="text/css" href="/css/promo_banner.css?v=c2f10a9025">
 
 <script>(function(w,d,u){var s=0,f=0,l=0;function go(){if(s)return;s=1;var e=d.createElement('script');e.async=true;e.src=u;d.head.appendChild(e)}function c(){if(f&&l)setTimeout(go,300)}var P=w.PerformanceObserver;if(P&&P.supportedEntryTypes&&P.supportedEntryTypes.indexOf('paint')>=0){try{new P(function(x){if(x.getEntriesByName('first-contentful-paint').length){f=1;c()}}).observe({type:'paint',buffered:true})}catch(_){f=1}}else f=1;if(d.readyState==='complete'){l=1;c()}else w.addEventListener('load',function(){l=1;c()});setTimeout(go,6000);['pointerdown','keydown','touchstart','scroll'].forEach(function(t){w.addEventListener(t,go,{once:true,passive:true})})})(window,document,'https://www.googletagmanager.com/gtag/js?id=G-ZT7HYZWBL7')</script> 
 <script>
@@ -73,66 +68,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://snapdrop.net/#organization",
-      "name": "Snapdrop",
-      "url": "https://snapdrop.net/",
-      "sameAs": [
-        "https://www.wikidata.org/wiki/Q141970041"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://snapdrop.net/#website",
-      "name": "Snapdrop",
-      "url": "https://snapdrop.net/",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://snapdrop.net/#organization"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://snapdrop.net/#app",
-      "name": "Snapdrop",
-      "url": "https://snapdrop.net/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "browserRequirements": "Requires a modern web browser with JavaScript enabled.",
-      "description": "Snapdrop sends files directly from one browser to another. Devices on the same Wi-Fi see each other on the page; devices on different networks are linked once with a 6-digit code or a QR code. Files travel over an encrypted peer-to-peer connection and are not uploaded anywhere. When a direct connection is not possible, the same files can be shared as a LimeWire link, but only after the user chooses to.",
-      "featureList": [
-        "Direct device-to-device transfer in the browser, no app to install",
-        "Devices on the same Wi-Fi find each other automatically",
-        "Link a phone and a computer on different networks with a 6-digit code or a QR code",
-        "Direct transfers are not uploaded: an encrypted WebRTC connection between the two browsers",
-        "Drag and drop a file onto a device, or tap it and pick files",
-        "No account required on either device",
-        "Optional share link through LimeWire for people who are not nearby"
-      ],
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://snapdrop.net/#organization"
-      },
-      "provider": {
-        "@type": "Organization",
-        "name": "LimeWire",
-        "url": "https://limewire.com/"
-      },
-      "offers": {
-        "@type": "Offer",
-        "@id": "https://snapdrop.net/#offer-free",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  ]
-}
-</script>
 
 <meta property="og:site_name" content="Snapdrop">
 <meta property="og:description" content="A free AirDrop alternative in the browser for iPhone, Android, Windows and Mac. Send a file from one device to another straight from the browser: devices on the same Wi-Fi find each other, others connect with a 6-digit code. Free, no app, no account, files never touch a server. Need a link instead? One click.">
@@ -157,33 +92,6 @@ if ('serviceWorker' in navigator) {
 <link rel="alternate" hreflang="zh" href="https://snapdrop.net/zh/">
 
 <script src="/js/lw_origin.js?v=8d4cea19b3" defer></script>
-<style>
-  body { overflow-y: visible; }
-  .lw-seo { position: relative; box-sizing: border-box; width: 100%; flex: none; align-self: stretch;
-            background: var(--bg-color, #fafafa); color: #44403c;
-            padding: 2.5rem 1rem 3.5rem; }
-  html:not(.lw-p2p-fx) .lw-seo { position: absolute; top: 100vh; left: 0; right: 0; }
-  .lw-seo-inner { max-width: 44rem; margin: 0 auto; font-size: 15px; line-height: 1.65; text-align: start; }
-  .lw-seo section { margin-bottom: 2.25rem; }
-  .lw-seo h1, .lw-seo h2 { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 .6rem; line-height: 1.3; }
-  .lw-seo h3 { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin: 1.15rem 0 .3rem; }
-  .lw-seo p { margin: 0 0 .7rem; }
-  .lw-seo ol, .lw-seo ul { margin: 0 0 .7rem; padding-left: 1.25rem; }
-  .lw-seo ol { list-style: decimal; }
-  .lw-seo ul { list-style: disc; }
-  .lw-seo li { margin-bottom: .35rem; }
-  .lw-seo a { color: #1769f1; text-decoration: underline; }
-  .lw-seo-inner > h1, .lw-seo-inner > h2 { margin-top: 2.25rem; }
-  .lw-seo h1 { letter-spacing: -.012em; }
-  .lw-seo-inner > :first-child { margin-top: 0; }
-  .lw-seo table { border-collapse: collapse; width: 100%; margin: 0 0 .9rem; font-size: 14px; }
-  .lw-seo th, .lw-seo td { border: 1px solid #e3e3e3; padding: .45rem .6rem; text-align: start; vertical-align: top; }
-  .lw-seo th { background: #f3f3f3; font-weight: 600; }
-  .lw-seo .lw-note { font-size: 14px; color: #727272; margin-top: 1.75rem; }
-  @media (max-width: 640px) { .lw-seo th, .lw-seo td { padding: .35rem .45rem; overflow-wrap: anywhere; hyphens: auto; } }
-</style>
-<style>x-noscript { background: #599cfc; color: white; z-index: 2; }  x-noscript a[href="#info"] { color: white; }</style>
-<style>.lw-big-rule>td,.lw-big-rule>th,span.lw-big-rule,strong.lw-big-rule,li.lw-big-rule,b.lw-big-rule{background:rgba(255,184,0,.18)}.lw-big-rule{font-weight:600}</style><style>.lw-paid-recipient>td,.lw-paid-recipient>th,span.lw-paid-recipient,strong.lw-paid-recipient,li.lw-paid-recipient,b.lw-paid-recipient{background:rgba(255,184,0,.18)}.lw-paid-recipient{font-weight:600}</style>
 </head>
 
 <body id="upload-drag-drop" class="lw_promo_fixed">
@@ -567,5 +475,67 @@ if ('serviceWorker' in navigator) {
 </noscript>
 
 <script src="/js/lw_lang_picker.js?v=ef864a6e60" defer></script>
+
+<script>!function(){var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"];function L(){var e=window.location.hostname.replace(/^www\./,""),t=document.createElement("script"),n=document.getElementsByTagName("script")[0],a="https://cmp.inmobi.com".concat("/choice/","xU6SVDXWX-PW6","/",e,"/choice.js?tag_version=V3"),p=0;t.async=!0,t.type="text/javascript",t.src=a,n.parentNode.insertBefore(t,n),function(){for(var e,t="__tcfapiLocator",n=[],a=window;a;){try{if(a.frames[t]){e=a;break}}catch(e){}if(a===window.top)break;a=a.parent}e||(!function e(){var n=a.document,p=!!a.frames[t];if(!p)if(n.body){var s=n.createElement("iframe");s.style.cssText="display:none",s.name=t,n.body.appendChild(s)}else setTimeout(e,5);return!p}(),a.__tcfapi=function(){var e,t=arguments;if(!t.length)return n;if("setGdprApplies"===t[0])t.length>3&&2===t[2]&&"boolean"==typeof t[3]&&(e=t[3],"function"==typeof t[2]&&t[2]("set",!0));else if("ping"===t[0]){var a={gdprApplies:e,cmpLoaded:!1,cmpStatus:"stub"};"function"==typeof t[2]&&t[2](a)}else"init"===t[0]&&"object"==typeof t[3]&&(t[3]=Object.assign(t[3],{tag_version:"V3"})),n.push(t)},a.addEventListener("message",(function(e){var t="string"==typeof e.data,n={};try{n=t?JSON.parse(e.data):e.data}catch(e){}var a=n.__tcfapiCall;a&&window.__tcfapi(a.command,a.version,(function(n,p){var s={__tcfapiReturn:{returnValue:n,success:p,callId:a.callId}};t&&(s=JSON.stringify(s)),e&&e.source&&e.source.postMessage&&e.source.postMessage(s,"*")}),a.parameter)}),!1))}(),function(){const e=["2:tcfeuv2","6:uspv1","7:usnatv1","8:usca","9:usvav1","10:uscov1","11:usutv1","12:usctv1"];window.__gpp_addFrame=function(e){if(!window.frames[e])if(document.body){var t=document.createElement("iframe");t.style.cssText="display:none",t.name=e,document.body.appendChild(t)}else window.setTimeout(window.__gpp_addFrame,10,e)},window.__gpp_stub=function(){var t=arguments;if(__gpp.queue=__gpp.queue||[],__gpp.events=__gpp.events||[],!t.length||1==t.length&&"queue"==t[0])return __gpp.queue;if(1==t.length&&"events"==t[0])return __gpp.events;var n=t[0],a=t.length>1?t[1]:null,p=t.length>2?t[2]:null;if("ping"===n)a({gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}},!0);else if("addEventListener"===n){"lastId"in __gpp||(__gpp.lastId=0),__gpp.lastId++;var s=__gpp.lastId;__gpp.events.push({id:s,callback:a,parameter:p}),a({eventName:"listenerRegistered",listenerId:s,data:!0,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}}},!0)}else if("removeEventListener"===n){for(var i=!1,o=0;o<__gpp.events.length;o++)if(__gpp.events[o].id==p){__gpp.events.splice(o,1),i=!0;break}a({eventName:"listenerRemoved",listenerId:p,data:i,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:e,cmpId:10,sectionList:[],applicableSections:[-1],gppString:"",parsedSections:{}}},!0)}else"hasSection"===n?a(!1,!0):"getSection"===n||"getField"===n?a(null,!0):__gpp.queue.push([].slice.apply(t))},window.__gpp_msghandler=function(e){var t="string"==typeof e.data;try{var n=t?JSON.parse(e.data):e.data}catch(e){n=null}if("object"==typeof n&&null!==n&&"__gppCall"in n){var a=n.__gppCall;window.__gpp(a.command,(function(n,p){var s={__gppReturn:{returnValue:n,success:p,callId:a.callId}};e.source.postMessage(t?JSON.stringify(s):s,"*")}),"parameter"in a?a.parameter:null,"version"in a?a.version:"1.1")}},"__gpp"in window&&"function"==typeof window.__gpp||(window.__gpp=window.__gpp_stub,window.addEventListener("message",window.__gpp_msghandler,!1),window.__gpp_addFrame("__gppLocator"))}();var s=function(){var e=arguments;typeof window.__uspapi!==s&&setTimeout((function(){void 0!==window.__uspapi&&window.__uspapi.apply(window.__uspapi,e)}),500)};if(void 0===window.__uspapi){window.__uspapi=s;var i=setInterval((function(){p++,window.__uspapi===s&&p<3?console.warn("USP is not accessible"):clearInterval(i)}),6e3)}}function T(c){if(!c||c==="XX"||c==="T1"||R.indexOf(c)>-1)L()}var k=/(?:^|;\s*)lw_cc=([A-Z0-9]{2})/.exec(document.cookie);if(k)return T(k[1]);try{if(!window.fetch)return L();fetch("/cdn-cgi/trace",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/\bloc=([A-Z0-9]{2})/.exec(t||"");T(m&&m[1])}).catch(function(){L()})}catch(e){L()}}();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://snapdrop.net/#organization",
+      "name": "Snapdrop",
+      "url": "https://snapdrop.net/",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141970041"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://snapdrop.net/#website",
+      "name": "Snapdrop",
+      "url": "https://snapdrop.net/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://snapdrop.net/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://snapdrop.net/#app",
+      "name": "Snapdrop",
+      "url": "https://snapdrop.net/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires a modern web browser with JavaScript enabled.",
+      "description": "Snapdrop sends files directly from one browser to another. Devices on the same Wi-Fi see each other on the page; devices on different networks are linked once with a 6-digit code or a QR code. Files travel over an encrypted peer-to-peer connection and are not uploaded anywhere. When a direct connection is not possible, the same files can be shared as a LimeWire link, but only after the user chooses to.",
+      "featureList": [
+        "Direct device-to-device transfer in the browser, no app to install",
+        "Devices on the same Wi-Fi find each other automatically",
+        "Link a phone and a computer on different networks with a 6-digit code or a QR code",
+        "Direct transfers are not uploaded: an encrypted WebRTC connection between the two browsers",
+        "Drag and drop a file onto a device, or tap it and pick files",
+        "No account required on either device",
+        "Optional share link through LimeWire for people who are not nearby"
+      ],
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://snapdrop.net/#organization"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "LimeWire",
+        "url": "https://limewire.com/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "@id": "https://snapdrop.net/#offer-free",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>
