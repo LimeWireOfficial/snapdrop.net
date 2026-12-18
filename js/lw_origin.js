@@ -9,6 +9,13 @@
     'phind.com'];
   var SEARCH = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.[a-z.]+|yandex\.[a-z.]+|ecosia\.org|seznam\.cz|naver\.com|baidu\.com|search\.brave\.com|qwant\.com|startpage\.com)$/;
   var FLAGSHIP = /(^|\.)limewire\.com$/;
+  var CODES = { 'snapdrop.net': 'tlza455s3j', 'sharedrop.io': 'lj66prqm1u', 'file.io': 'pq7i8xx7p2',
+    'filetransfer.io': '48k1433kko', 'easyupload.io': 'cwnprhcil4', 'sendbig.com': 'nvqqvdywex',
+    'posilej.cz': 'brwd7zbmc3', 'pdfupload.io': 'ylxkayjap8' };
+  
+  
+  var UNTAGGED = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:terms|privacy|support|dmca|help|d)(?:\/|$)/;
+  var OWN_SITE = /(^|\.)(sendbig\.com|filetransfer\.io)$/;
 
   function bare(host) { return String(host || '').toLowerCase().replace(/^www\./, ''); }
   function own(host) {
@@ -55,13 +62,38 @@
   }
   var term = origin || 'direct/none';
 
-  function tag(href) {
+  
+  
+  
+  
+  if (origin && OWN_SITE.test(location.hostname)) {
+    document.cookie = KEY + '=' + origin + '; path=/; max-age=' + TTL / 1000 + '; samesite=lax' +
+      (location.protocol === 'https:' ? '; secure' : '');
+  }
+
+  function place(path) {
+    var p = path.replace(/\/+$/, '').split('/').slice(1);
+    if (p.length && p[0].length === 2) p = p.slice(1);
+    if (!p.length || !p[0]) return 'home';
+    return { auth: 'signup', pricing: 'pricing', tools: 'tools', mcp: 'mcp', u: 'account' }[p[0]] || 'site';
+  }
+
+  function tag(href, el) {
     try {
       var u = new URL(href, location.href);
-      if (!FLAGSHIP.test(u.hostname) || u.searchParams.has('utm_term')) return href;
-      
-      if (!u.searchParams.has('utm_source') && !u.searchParams.has('referrer')) return href;
-      u.searchParams.set('utm_term', term);
+      var q = u.searchParams;
+      if (!FLAGSHIP.test(u.hostname) || q.has('utm_term')) return href;
+      if (!q.has('utm_source') && !q.has('referrer')) {
+        
+        if (!el || UNTAGGED.test(u.pathname)) return href;
+        var self = bare(location.hostname).replace(/^staging\./, '');
+        q.set('utm_source', self);
+        q.set('utm_medium', 'satellite');
+        q.set('utm_campaign', el.getAttribute('data-ga') || place(u.pathname));
+        q.set('utm_content', location.pathname);
+        if (CODES[self]) q.set('referrer', CODES[self]);
+      }
+      q.set('utm_term', term);
       return u.toString();
     } catch (e) { return href; }
   }
@@ -69,7 +101,7 @@
   function onPointer(ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (el) {
-      var next = tag(el.href);
+      var next = tag(el.href, el);
       if (next !== el.href) el.setAttribute('href', next);
     }
   }
