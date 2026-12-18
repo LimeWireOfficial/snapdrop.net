@@ -10,7 +10,15 @@
 	if (!ADS_ON) { dropStripRoom(); return; }
 
 	var CLIENT = 'ca-pub-6060266381293509';
-	var SLOT = '4229675880';
+	
+
+	var SLOTS = {
+		text: '5386176003',
+		rail_left: '3122653948',
+		rail_right: '7988288612',
+		strip_728: '9983896564',
+		strip_320: '5497535841'
+	};
 	var HEIGHT = 280;
 	var LOAD_MARGIN = '600px 0px';
 	var KEEP_OUT = 418;
@@ -43,7 +51,10 @@
 
 	
 
-	var STRIP_AB = { a: { slot: '3596646291', size: [320, 50] }, b: { slot: '7052996375', size: [320, 100] } };
+	var STRIP_AB = {
+		a: { slot: '3596646291', size: [320, 50], place: 'strip_ab_a' },
+		b: { slot: '7052996375', size: [320, 100], place: 'strip_ab_b' }
+	};
 	function stripArm() {
 		var m = /(^|[#&])adarm=([ab])\b/.exec(location.hash);
 		try {
@@ -54,15 +65,47 @@
 		} catch (e) { return m ? m[2] : 'b'; }
 	}
 
-	function makeIns(style, slot) {
+	function makeIns(style, place, slot) {
 		var ins = document.createElement('ins');
 		ins.className = 'adsbygoogle';
 		ins.style.cssText = style;
 		ins.setAttribute('data-ad-client', CLIENT);
-		ins.setAttribute('data-ad-slot', slot || SLOT);
+		ins.setAttribute('data-ad-slot', slot || SLOTS[place]);
+		ins.setAttribute('data-lw-place', place);
 		if (ADTEST) ins.setAttribute('data-adtest', 'on');
+		new MutationObserver(function () {
+			if (ins.getAttribute('data-ad-status') === 'filled' && !ins.lwShownAt) ins.lwShownAt = Date.now();
+		}).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
 		return ins;
 	}
+
+	
+
+	function shownBucket(ms) {
+		if (ms == null) return 'unknown';
+		return ms < 1000 ? 'lt1s' : ms < 3000 ? '1_3s' : ms < 10000 ? '3_10s' : ms < 60000 ? '10_60s' : 'gt60s';
+	}
+	var clicked = false;
+	window.addEventListener('blur', function () {
+		setTimeout(function () {
+			var f = document.activeElement;
+			if (clicked || !f || f.tagName !== 'IFRAME') return;
+			var ins = f.closest && f.closest('ins[data-lw-place]');
+			if (!ins) return;
+			clicked = true;
+			var ms = ins.lwShownAt ? Date.now() - ins.lwShownAt : null;
+			try {
+				if (typeof window.gtag === 'function') window.gtag('event', ADTEST ? 'ad_click_test' : 'ad_click', {
+					site: location.hostname,
+					ad_placement: ins.getAttribute('data-lw-place'),
+					ad_slot: ins.getAttribute('data-ad-slot'),
+					ad_shown: shownBucket(ms),
+					ad_ms_shown: ms == null ? -1 : ms
+				});
+			} catch (e) {   }
+		}, 0);
+	});
+	window.addEventListener('focus', function () { clicked = false; });
 
 	 
 	(function () {
@@ -83,7 +126,7 @@
 		var io = new IntersectionObserver(function (entries) {
 			if (!entries.some(function (e) { return e.isIntersecting; })) return;
 			io.disconnect();
-			var unit = makeIns('display:block;width:100%;height:' + HEIGHT + 'px');
+			var unit = makeIns('display:block;width:100%;height:' + HEIGHT + 'px', 'text');
 			
 
 			new MutationObserver(function () {
@@ -167,7 +210,7 @@
 				+ 'top:' + Math.round(z.top + window.scrollY) + 'px;'
 				+ 'left:' + Math.round(zone.l + (zone.r - zone.l - size[0]) / 2) + 'px;'
 				+ 'width:' + size[0] + 'px;height:' + size[1] + 'px';
-			var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px');
+			var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px', 'rail_' + side);
 			new MutationObserver(function () {
 				if (ins.getAttribute('data-ad-status') === 'unfilled') box.style.display = 'none';
 			}).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
@@ -207,7 +250,8 @@
 		var box = document.createElement('div');
 		box.className = 'lw-adsense-strip';
 		box.style.cssText = 'position:absolute;z-index:1002;overflow:hidden;width:' + size[0] + 'px;height:' + size[1] + 'px';
-		var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px', arm && arm.slot);
+		var ins = makeIns('display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px',
+			big ? 'strip_728' : arm ? arm.place : 'strip_320', arm && arm.slot);
 		box.appendChild(ins);
 		var gone = false;
 		
