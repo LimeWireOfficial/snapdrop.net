@@ -4178,10 +4178,15 @@ const platformLabel = (platform) => PLATFORM_LABEL[platform] || t('platform_othe
 
  
 
+
+
 const ga = (name, params) => {
-  try {
-    if (typeof window.gtag === 'function') window.gtag('event', name, { site: location.hostname, ...(params || {}) });
-  } catch (e) {   }
+  const payload = { site: location.hostname, ...(params || {}) };
+  setTimeout(() => {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, payload);
+    } catch (e) {   }
+  }, 0);
 };
 
 

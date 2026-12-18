@@ -401,7 +401,7 @@ html.lw-p2p-hold, html.lw-p2p-hold body { overflow: hidden; }
 		bottom: 70px;
 	}
 	
-	body .lw-seo {
+	html:not(.lw-p2p-fx) body .lw-seo {
 		top: max(100vh, 810px);
 	}
 	.lw-p2p-bar { margin-top: 14px; padding: 0 16px; max-width: none; font-size: 13px; }
@@ -519,8 +519,6 @@ html.lw-p2p-fx body .main_content {
 	background: none;
 	z-index: auto;
 }
-html.lw-p2p-fx body .lw-seo { top: max(100vh, 520px); }
-
 .lw-p2p-stage {
 	position: relative;
 	z-index: 1002;
@@ -748,6 +746,7 @@ html.lw-p2p-fx body > footer .font-body2 { font-size: 12px; }
 @media screen and (min-width: 769px) {
 	
 	html.lw-p2p-fx body {
+		justify-content: flex-start;
 		overflow-x: clip;
 		overflow-y: visible;
 		min-height: 520px;
@@ -765,7 +764,6 @@ html.lw-p2p-fx body > footer .font-body2 { font-size: 12px; }
 		height: calc(100vh - var(--lw-promo-h, 0px));
 		height: calc(100dvh - var(--lw-promo-h, 0px));
 	}
-	html.lw-p2p-fx body .lw-seo { top: max(100vh, 520px); }
 }
 
 @media screen and (min-width: 769px) and (max-height: 579px) {
@@ -784,25 +782,48 @@ html.lw-p2p-fx body > footer .font-body2 { font-size: 12px; }
 
 
 @media screen and (max-width: 768px) {
+	
 	html.lw-p2p-fx body,
 	html.lw-p2p-fx body.lw_mgid_on {
-		height: 100vh;
-		height: 100svh;
-		min-height: 560px;
+		display: grid;
+		grid-template-columns: 100%;
+		grid-template-rows: auto auto minmax(0, 1fr) auto;
+		align-items: stretch;
+		height: auto;
+		min-height: 0;
 	}
-	html.lw-p2p-fx body .main_content,
+	html.lw-p2p-fx body::after {
+		content: '';
+		grid-row: 1 / 5;
+		grid-column: 1;
+		height: calc(100vh - 6px - env(safe-area-inset-bottom, 0px));
+		height: calc(100svh - 6px - env(safe-area-inset-bottom, 0px));
+		min-height: calc(560px - 6px - env(safe-area-inset-bottom, 0px));
+		visibility: hidden;
+		pointer-events: none;
+	}
+	
+	html.lw-p2p-fx body > * { grid-column: 1; }
+	html.lw-p2p-fx body > .lw_promo,
+	html.lw-p2p-fx body::before { grid-row: 1; grid-column: 1; }
+	html.lw-p2p-fx body > header { grid-row: 2; }
+	html.lw-p2p-fx body > .main_content,
 	html.lw-p2p-fx body.lw_mgid_on .main_content {
-		flex: 1 1 auto;
+		grid-row: 3;
 		min-height: 0;
 		padding: 0 0 6px;
 	}
 	html.lw-p2p-fx body > footer,
 	html.lw-p2p-fx body.lw_mgid_on > footer {
+		grid-row: 4;
 		margin: 0;
 		padding: 4px 12px 2px;
 	}
 	
-	html.lw-p2p-fx body .lw-seo { top: max(100vh, 560px); top: max(100svh, 560px); }
+	html.lw-p2p-fx body > .lw-seo {
+		grid-row: 5;
+		margin-top: calc(6px + env(safe-area-inset-bottom, 0px));
+	}
 	html.lw-p2p-fx.lw-p2p-carded body .main_content { padding-bottom: calc(6px + min(var(--lw-cards-h, 0px), 50vh)); }
 	html.lw-p2p-fx .lw-p2p-cards { bottom: calc(var(--lw-foot-h, 56px) + 4px - var(--lw-cards-pad)); }
 }

@@ -130,7 +130,14 @@
 
 	
 
+	function edgeCountry() {
+		var match = /(?:^|;\s*)lw_cc=([A-Z0-9]{2})/.exec(document.cookie || '');
+		return match ? match[1] : '';
+	}
+
 	function lookupCountry() {
+		var edge = edgeCountry();
+		if (edge) return Promise.resolve(edge);
 		var cached = storageGet(COUNTRY_KEY);
 		if (cached) return Promise.resolve(cached);
 		if (typeof window.fetch !== 'function') return Promise.resolve('');

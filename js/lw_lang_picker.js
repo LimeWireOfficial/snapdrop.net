@@ -389,6 +389,28 @@
       if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); }
     });
 
+    
+
+    function warm() {
+      var items = menu.querySelectorAll(".lw-lp__it"), i = 0;
+      var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+      function step() {
+        if (native || !menu.hidden || i >= items.length || !menu.parentNode) return;
+        var copy = menu.cloneNode(false);
+        copy.removeAttribute("role");
+        copy.setAttribute("aria-hidden", "true");
+        copy.hidden = false;
+        copy.style.visibility = "hidden";
+        copy.appendChild(items[i++].cloneNode(true));
+        menu.parentNode.appendChild(copy);
+        void copy.offsetWidth;
+        copy.parentNode.removeChild(copy);
+        idle(step);
+      }
+      idle(step);
+    }
+    if (document.readyState === "complete") warm(); else window.addEventListener("load", warm);
+
     var hint = null;
     function hideHint() { if (hint) { hint.remove(); hint = null; } }
 
