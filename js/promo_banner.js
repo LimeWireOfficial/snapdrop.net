@@ -15,8 +15,17 @@
 
 	
 
+	var VARIANT_KEY = 'lw_promo_v3';
+	var chosen = null;
 	function variant() {
-		return 'blend';
+		if (chosen) return chosen;
+		var v = null;
+		try { v = window.localStorage.getItem(VARIANT_KEY); } catch (e) {}
+		if (v !== 'blend' && v !== 'hunt') {
+			v = Math.random() < 0.5 ? 'blend' : 'hunt';
+			try { window.localStorage.setItem(VARIANT_KEY, v); } catch (e) {}
+		}
+		return (chosen = v);
 	}
 
 	function gameUrl(locale, v) {
@@ -76,6 +85,33 @@
 		zh: { text: '在机器人中活下去：装成它们的一员。', hi: '活下去' },
 		ru: { text: '\u0412\u044b\u0436\u0438\u0432\u0438 \u0441\u0440\u0435\u0434\u0438 \u0431\u043e\u0442\u043e\u0432: \u043f\u0440\u0438\u0442\u0432\u043e\u0440\u0438\u0441\u044c \u043e\u0434\u043d\u0438\u043c \u0438\u0437 \u043d\u0438\u0445.', hi: '\u0412\u044b\u0436\u0438\u0432\u0438' },
 		uk: { text: '\u0412\u0438\u0436\u0438\u0432\u0438 \u0441\u0435\u0440\u0435\u0434 \u0431\u043e\u0442\u0456\u0432: \u043f\u0440\u0438\u043a\u0438\u043d\u044c\u0441\u044f \u043e\u0434\u043d\u0438\u043c \u0456\u0437 \u043d\u0438\u0445.', hi: '\u0412\u0438\u0436\u0438\u0432\u0438' }
+	};
+
+	
+
+	var HUNT = {
+		en: { text: 'Five AIs are hunting the human. Fool them.', hi: 'Fool them' },
+		es: { text: 'Cinco IA cazan al humano. Engáñalas.', hi: 'Engáñalas' },
+		de: { text: 'Fünf KIs jagen den Menschen. Täusch sie.', hi: 'Täusch sie' },
+		fr: { text: 'Cinq IA traquent l’humain. Dupez-les.', hi: 'Dupez-les' },
+		it: { text: 'Cinque IA danno la caccia all’umano. Ingannale.', hi: 'Ingannale' },
+		pt: { text: 'Cinco IAs caçam o humano. Engane-as.', hi: 'Engane-as' },
+		nl: { text: 'Vijf AI’s jagen op de mens. Misleid ze.', hi: 'Misleid ze' },
+		cs: { text: 'Pět AI loví člověka. Oblbni je.', hi: 'Oblbni je' },
+		pl: { text: 'Pięć AI poluje na człowieka. Oszukaj je.', hi: 'Oszukaj je' },
+		tr: { text: 'Beş yapay zekâ insanı avlıyor. Onları kandır.', hi: 'Onları kandır' },
+		ar: { text: 'خمسة ذكاءات اصطناعية تطارد الإنسان. اخدعها.', hi: 'اخدعها' },
+		fa: { text: 'پنج هوش مصنوعی دنبال انسان‌اند. فریبشان بده.', hi: 'فریبشان بده' },
+		bn: { text: 'পাঁচটা এআই মানুষ খুঁজছে। ওদের বোকা বানাও।', hi: 'বোকা বানাও' },
+		hi: { text: 'पाँच AI इंसान को ढूँढ रहे हैं। उन्हें चकमा दो।', hi: 'चकमा दो' },
+		id: { text: 'Lima AI memburu manusia. Kelabui mereka.', hi: 'Kelabui mereka' },
+		ja: { text: '5体のAIが人間を狩っている。だまし通せ。', hi: 'だまし通せ' },
+		ko: { text: 'AI 다섯이 인간을 사냥한다. 속여라.', hi: '속여라' },
+		th: { text: 'AI ห้าตัวกำลังล่ามนุษย์ หลอกพวกมันให้ได้', hi: 'หลอกพวกมันให้ได้' },
+		vi: { text: 'Năm AI đang săn con người. Hãy lừa chúng.', hi: 'Hãy lừa chúng' },
+		zh: { text: '五个AI在追捕人类。骗过它们。', hi: '骗过它们' },
+		ru: { text: '\u041f\u044f\u0442\u044c \u0418\u0418 \u043e\u0445\u043e\u0442\u044f\u0442\u0441\u044f \u043d\u0430 \u0447\u0435\u043b\u043e\u0432\u0435\u043a\u0430. \u041e\u0431\u043c\u0430\u043d\u0438 \u0438\u0445.', hi: '\u041e\u0431\u043c\u0430\u043d\u0438 \u0438\u0445' },
+		uk: { text: '\u041f\u2019\u044f\u0442\u044c \u0428\u0406 \u043f\u043e\u043b\u044e\u044e\u0442\u044c \u043d\u0430 \u043b\u044e\u0434\u0438\u043d\u0443. \u041e\u0431\u0434\u0443\u0440\u0438 \u0457\u0445.', hi: '\u041e\u0431\u0434\u0443\u0440\u0438 \u0457\u0445' }
 	};
 
 	
@@ -356,7 +392,7 @@
 		banner.setAttribute('aria-label', "Who's the Bot?");
 		banner.innerHTML =
 			'<span class="lw_promo_grid" aria-hidden="true"></span>' +
-			lineupSvg(variant() === 'blend') +
+			lineupSvg(true) +
 			'<span class="lw_promo_scan" aria-hidden="true"></span>' +
 			'<span class="lw_promo_scrim" aria-hidden="true"></span>' +
 			'<a class="lw_promo_link" target="_blank" rel="noopener">' +
@@ -410,7 +446,7 @@
 			link.href = labelled.split('?')[0];
 			link.lang = locale;
 			banner.setAttribute('data-variant', v);
-			paintCopy(banner.querySelector('.lw_promo_text'), v === 'blend' ? BLEND[locale] : creative);
+			paintCopy(banner.querySelector('.lw_promo_text'), (v === 'hunt' ? HUNT : BLEND)[locale] || creative);
 			banner.querySelector('.lw_promo_cta_label').textContent = creative.cta;
 			banner.querySelector('.lw_promo_live').lastChild.nodeValue = creative.live;
 			banner.querySelector('.lw_promo_close').setAttribute('aria-label', CLOSE[locale] || CLOSE.en);
