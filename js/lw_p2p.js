@@ -5681,6 +5681,7 @@ const gotLink = (from, data) => {
   const actions = el('div', 'lw-p2p-actions');
   const open = el('a', 'lw-p2p-btn', t('link_open'));
   open.href = url;
+  open.setAttribute('data-lw-tag', 'p2p_link');
   open.target = '_blank';
   open.rel = 'noopener';
   open.addEventListener('click', () => ga('p2p_link_open'));

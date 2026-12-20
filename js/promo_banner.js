@@ -376,6 +376,12 @@
 
 		var info = null;
 		var link = banner.querySelector('.lw_promo_link');
+		
+
+		var labelled = '';
+		['mousedown', 'touchstart', 'keydown', 'click', 'auxclick'].forEach(function (t) {
+			link.addEventListener(t, function () { if (labelled) link.href = labelled; }, { capture: true, passive: true });
+		});
 
 		banner.querySelector('.lw_promo_close').addEventListener('click', function () {
 			if (info) track('close_promotion', info);
@@ -400,7 +406,8 @@
 			if (!banner.parentNode) return;
 			info = { locale: locale, country: pick.country, source: pick.from, variant: v };
 
-			link.href = gameUrl(locale, v);
+			labelled = gameUrl(locale, v);
+			link.href = labelled.split('?')[0];
 			link.lang = locale;
 			banner.setAttribute('data-variant', v);
 			paintCopy(banner.querySelector('.lw_promo_text'), v === 'blend' ? BLEND[locale] : creative);

@@ -36,9 +36,7 @@ const lwLinkBase = lwAppLang ? 'https://limewire.com/' + lwAppLang : 'https://li
 
 
 
-
-const lwAuthUrl = 'https://limewire.com/auth?' + (lwAppLang ? 'lang=' + lwAppLang + '&' : '')
-  + 'utm_source=snapdrop.net&utm_medium=satellite&utm_campaign=upload&referrer=tlza455s3j&utm_content=' + encodeURIComponent(location.pathname);
+const lwAuthUrl = 'https://limewire.com/auth' + (lwAppLang ? '?lang=' + lwAppLang : '');
 
 
 function lwShowTooLarge(files) {
@@ -47,16 +45,16 @@ function lwShowTooLarge(files) {
   const own = false;
   const signedIn = own && (() => { try { return localStorage.getItem('lw_signed_in') === '1'; } catch (e) { return false; } })();
   const track = (name) => { try { if (typeof gtag === 'function') gtag('event', name, { site: location.hostname, size_gb: Math.round(bytes / 1e8) / 10, limit_gb: 4, signed_in: signedIn ? 1 : 0 }); } catch (e) {   } };
-  const plansUrl = lwLimitUrl().replace('utm_campaign=limit', 'utm_campaign=too_large');
-  const auth = lwAuthUrl.replace('utm_campaign=upload', 'utm_campaign=too_large');
+  const plansUrl = lwLimitUrl();
+  const auth = lwAuthUrl;
   const home = own ? '/files' : '/' + lwAppLang;
   const signInUrl = auth + (auth.indexOf('?') >= 0 ? '&' : '?') + 'redirectTo=' + encodeURIComponent(home);
   const target = own ? '' : ' target="_blank" rel="noopener"';
   const body = signedIn ? lwT('too_large_signed_body', 'Without an account you can send up to 4 GB at a time. A free LimeWire account sends up to 20 GB per transfer and keeps links for 7 days. Sign in, then pick the file again. Paid plans take up to 500 GB.') : lwT('too_large_body', 'Without an account you can send up to 4 GB at a time. A free LimeWire account sends up to 20 GB per transfer and keeps links for 7 days. Sign in, then pick the file again. Paid plans take up to 500 GB.');
   const main = signedIn
     ? '<a class="in_login_signup_popup lw_modal_to_lw_btn lw_too_large_files" href="/files">' + lwT('too_large_files_cta', 'Open My Files') + '</a>'
-    : '<a class="in_login_signup_popup lw_modal_to_lw_btn lw_too_large_signin"' + target + ' href="' + signInUrl + '">' + lwT('too_large_cta', 'Sign in for free') + '</a>';
-  const plans = '<a class="in_login_signup_popup lw_modal_to_lw_btn lw_btn_secondary lw_too_large_plans"' + target + ' href="' + plansUrl + '">' + lwT('too_large_plans', 'See plans') + '</a>';
+    : '<a class="in_login_signup_popup lw_modal_to_lw_btn lw_too_large_signin" data-ga="too_large"' + target + ' href="' + signInUrl + '">' + lwT('too_large_cta', 'Sign in for free') + '</a>';
+  const plans = '<a class="in_login_signup_popup lw_modal_to_lw_btn lw_btn_secondary lw_too_large_plans" data-ga="too_large"' + target + ' href="' + plansUrl + '">' + lwT('too_large_plans', 'See plans') + '</a>';
   const footer = $('body').find('.lw_modal_container .lw_modal_footer');
   const title = signedIn ? lwT('too_large_signed_title', 'Over 4 GB? Send it free with an account') : lwT('too_large_title', 'Over 4 GB? Send it free with an account');
   footer.append('<div class="in_login_signup_popup lw_modal_text"> <p><strong>' + title + '</strong></p> <p>' + body + '</p> </div> <div class="in_login_signup_popup lw_modal_cta">' + main + ' ' + plans + '</div>');
@@ -132,7 +130,7 @@ const lwFAuthUrl = () => (typeof lwAuthUrl === 'string' ? lwAuthUrl : 'https://l
 
 
 const lwLimitUrl = () => {
-  const auth = lwFAuthUrl().replace('utm_campaign=upload', 'utm_campaign=limit');
+  const auth = lwFAuthUrl();
   const pricing = '/' + (typeof lwAppLang === 'string' && lwAppLang ? lwAppLang + '/' : '') + 'pricing';
   return auth + (auth.indexOf('?') >= 0 ? '&' : '?') + 'redirectTo=' + encodeURIComponent(pricing);
 };
@@ -278,7 +276,7 @@ const lwShowUploadFailure = (uploadEntry) => {
 
   const actions = $('<div class="lw_modal_cta lw_failure_cta"></div>');
   if (info.limit) {
-    const plans = $('<a class="lw_modal_to_lw_btn lw_limit_plans" target="_blank" rel="noopener"></a>').attr('href', lwLimitUrl()).text(lwFT('switch_cta', 'Switch to LimeWire'));
+    const plans = $('<a class="lw_modal_to_lw_btn lw_limit_plans" data-ga="limit" target="_blank" rel="noopener"></a>').attr('href', lwLimitUrl()).text(lwFT('switch_cta', 'Switch to LimeWire'));
     plans.on('click', () => { try { if (typeof gtag === 'function') gtag('event', 'limit_plans_click'); } catch (e) {   } });
     actions.append(plans);
     
@@ -383,21 +381,7 @@ var lwClaimStarted = false;
 
 
 
-
-
-
-const lwLabelClaimLink = (claimLink) => {
-  try {
-    const url = new URL(claimLink);
-    url.searchParams.set('utm_source', 'snapdrop.net');
-    url.searchParams.set('utm_medium', 'satellite');
-    url.searchParams.set('utm_campaign', 'link');
-    url.searchParams.set('utm_content', location.pathname);
-    return url.href;
-  } catch (e) { return claimLink; }
-};
 const lwShowLinkReady = (claimLink) => {
-  claimLink = lwLabelClaimLink(claimLink);
   const modal = $('body').find('.lw_modal');
   modal.addClass('has_link_ready');
   modal.find('.lw_loading_spinner').hide();
@@ -408,7 +392,7 @@ const lwShowLinkReady = (claimLink) => {
   dialog.append(body);
   const actions = $('<div class="lw_modal_cta lw_failure_cta"></div>');
   const open = $('<a class="lw_modal_to_lw_btn lw_link_open" target="_blank" rel="noopener"></a>')
-    .attr('href', claimLink).text(lwT('ready_open_cta', 'Open the link on LimeWire'));
+    .attr({ href: claimLink, 'data-lw-tag': 'link' }).text(lwT('ready_open_cta', 'Open the link on LimeWire'));
   const done = $('<button type="button" class="lw_modal_to_lw_btn lw_btn_secondary lw_link_done"></button>').text(lwT('done_cta', 'Done')).hide();
   done.on('click', () => { window.location.reload(); });
   open.on('click', () => {
@@ -435,10 +419,6 @@ const lwRelayShareLink = () => {
     .then((shareLink) => {
       if (!shareLink) throw new Error('no share link');
       const url = new URL(shareLink);
-      url.searchParams.set('utm_source', 'snapdrop.net');
-      url.searchParams.set('utm_medium', 'satellite');
-      url.searchParams.set('utm_campaign', 'p2p_link');
-      url.searchParams.set('utm_content', location.pathname);
       hand(url.href);
     })
     .catch((error) => {

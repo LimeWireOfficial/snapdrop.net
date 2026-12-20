@@ -78,20 +78,41 @@
     return { auth: 'signup', pricing: 'pricing', tools: 'tools', mcp: 'mcp', u: 'account' }[p[0]] || 'site';
   }
 
+  function label(u, campaign, code) {
+    var q = u.searchParams;
+    var self = bare(location.hostname).replace(/^staging\./, '');
+    q.set('utm_source', self);
+    q.set('utm_medium', 'satellite');
+    q.set('utm_campaign', campaign);
+    q.set('utm_content', location.pathname);
+    if (code && CODES[self] && !q.has('referrer')) q.set('referrer', CODES[self]);
+  }
+
+  
+  
+  var PARTNER = { 'a2a.global': 'a2a_docs' };
+  function partner(u) {
+    var host = bare(u.hostname);
+    if (!PARTNER[host] || u.searchParams.has('utm_source')) return false;
+    var self = bare(location.hostname).replace(/^staging\./, '');
+    var q = u.searchParams;
+    q.set('utm_source', (self === 'file.io' ? 'fileio' : self.replace(/\.[a-z]+$/, '')) + '_blog');
+    q.set('utm_medium', 'blog');
+    q.set('utm_campaign', PARTNER[host]);
+    q.set('utm_content', location.pathname.replace(/\/+$/, '').split('/').pop() || 'home');
+    return true;
+  }
+
   function tag(href, el) {
     try {
       var u = new URL(href, location.href);
       var q = u.searchParams;
+      if (partner(u)) return u.toString();
       if (!FLAGSHIP.test(u.hostname) || q.has('utm_term')) return href;
       if (!q.has('utm_source') && !q.has('referrer')) {
         
         if (!el || UNTAGGED.test(u.pathname)) return href;
-        var self = bare(location.hostname).replace(/^staging\./, '');
-        q.set('utm_source', self);
-        q.set('utm_medium', 'satellite');
-        q.set('utm_campaign', el.getAttribute('data-ga') || place(u.pathname));
-        q.set('utm_content', location.pathname);
-        if (CODES[self]) q.set('referrer', CODES[self]);
+        label(u, el.getAttribute('data-ga') || place(u.pathname), true);
       }
       q.set('utm_term', term);
       return u.toString();
@@ -101,7 +122,10 @@
   function onPointer(ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (el) {
-      var next = tag(el.href, el);
+      
+      var forced = el.getAttribute('data-lw-tag');
+      if (forced && ev.type === 'contextmenu') return;
+      var next = forced ? window.lwTag(el.href, forced) : tag(el.href, el);
       if (next !== el.href) el.setAttribute('href', next);
     }
   }
@@ -119,4 +143,17 @@
   }
 
   window.lwOrigin = term;
+  
+  
+  
+  window.lwTag = function (href, campaign, code) {
+    try {
+      var u = new URL(href, location.href);
+      
+      if (!FLAGSHIP.test(u.hostname)) return href;
+      if (!u.searchParams.has('utm_source')) label(u, campaign, code);
+      if (!u.searchParams.has('utm_term')) u.searchParams.set('utm_term', term);
+      return u.toString();
+    } catch (e) { return href; }
+  };
 })();
