@@ -289,6 +289,7 @@
     }
 
     var btn = document.createElement("button");
+    btn.dataset.track = "lang.toggle";
     btn.type = "button";
     btn.className = "lw-lp__btn";
     btn.setAttribute("aria-expanded", "false");
@@ -314,6 +315,7 @@
     list.sort(rankOf());
     for (var i = 0; i < list.length; i++) {
       var a = document.createElement("a");
+      a.dataset.track = "lang." + list[i].code;
       a.className = "lw-lp__it";
       a.href = list[i].href;
       a.hreflang = list[i].code;
@@ -434,11 +436,13 @@
     var txt = document.createElement("div");
     txt.textContent = OFFER[want.code] || ("View in " + want.name);
     var go = document.createElement("a");
+    go.dataset.track = "lang.suggest-go";
     go.href = want.href;
     go.hreflang = want.code;
     go.textContent = want.name;
     go.addEventListener("click", remember);
     var no = document.createElement("button");
+    no.dataset.track = "lang.suggest-dismiss";
     no.type = "button";
     no.className = "lw-lp__no";
     no.textContent = "✕";

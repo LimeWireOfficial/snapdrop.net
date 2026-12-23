@@ -395,7 +395,7 @@
 			lineupSvg(true) +
 			'<span class="lw_promo_scan" aria-hidden="true"></span>' +
 			'<span class="lw_promo_scrim" aria-hidden="true"></span>' +
-			'<a class="lw_promo_link" target="_blank" rel="noopener">' +
+			'<a data-track="promo.link" class="lw_promo_link" target="_blank" rel="noopener">' +
 				'<span class="lw_promo_brand" dir="ltr">Who&#8217;s the Bot?</span>' +
 				'<span class="lw_promo_live"><i></i>live</span>' +
 				'<span class="lw_promo_text"></span>' +
@@ -403,7 +403,7 @@
 				'<span class="lw_promo_cta"><span class="lw_promo_cta_label"></span>' +
 					'<span class="lw_promo_arrow" aria-hidden="true">&#8594;</span></span>' +
 			'</a>' +
-			'<button type="button" class="lw_promo_close" aria-label="Close">' +
+			'<button data-track="promo.close" type="button" class="lw_promo_close" aria-label="Close">' +
 				'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>' +
 			'</button>';
 		document.body.insertBefore(banner, document.body.firstChild);

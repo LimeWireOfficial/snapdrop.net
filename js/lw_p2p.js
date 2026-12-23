@@ -4465,14 +4465,16 @@ const isTouchPlatform = (platform) => platform === 'ios' || platform === 'androi
 
  
 
-const el = (tag, className, text) => {
+const el = (tag, className, text, track) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
+   
+  if (tag === 'a' || tag === 'button') node.dataset.track = track || 'p2p.' + ((className || '').split(' ').filter((c) => c && c !== 'lw-p2p-btn' && c !== 'lw-p2p-ghost').pop() || tag).replace(/^lw-p2p-/, '');
   if (text !== undefined && text !== null) node.textContent = text;
   return node;
 };
-const button = (className, text, onClick) => {
-  const node = el('button', className, text);
+const button = (className, text, onClick, track) => {
+  const node = el('button', className, text, track);
   node.type = 'button';
   if (onClick) { node.addEventListener('click', onClick); node.lwClick = onClick; }
   return node;
@@ -4635,9 +4637,9 @@ const row = el('div', 'lw-p2p-row');
 const hint = el('p', 'lw-p2p-hint');
 const warn = el('p', 'lw-p2p-warn');
 warn.hidden = true;
-const pairButton = button('lw-p2p-pairbtn', t('pair_button'), () => openPair());
+const pairButton = button('lw-p2p-pairbtn', t('pair_button'), () => openPair(), 'p2p.pair-button');
 
-const useHereButton = button('lw-p2p-btn lw-p2p-usehere', t('tab_use_here'));
+const useHereButton = button('lw-p2p-btn lw-p2p-usehere', t('tab_use_here'),undefined, 'p2p.tab-use-here');
 useHereButton.hidden = true;
 const TAB_LOCK = 'lw-p2p-device';
 const tabBus = (typeof BroadcastChannel === 'function' && navigator.locks && typeof navigator.locks.request === 'function')
@@ -4737,7 +4739,7 @@ function legalLine() {
   t('alt_legal').split(/(\{terms\}|\{privacy\})/).forEach((part) => {
     const key = part.slice(1, -1);
     if (links[key] && part === '{' + key + '}') {
-      const a = el('a', null, links[key][1]);
+      const a = el('a', null, links[key][1], 'p2p.legal-' + key.toLowerCase());
       a.href = links[key][0];
       a.target = '_blank';
       a.rel = 'noopener';
@@ -6009,7 +6011,7 @@ const gotLink = (from, data) => {
   if (count > 0 && total >= 0) card.appendChild(el('p', 'lw-p2p-note', summary(count, total)));
   card.appendChild(el('p', 'lw-p2p-note', t('link_any_network') + ' ' + t('later_ttl')));
   const actions = el('div', 'lw-p2p-actions');
-  const open = el('a', 'lw-p2p-btn', t('link_open'));
+  const open = el('a', 'lw-p2p-btn', t('link_open'), 'p2p.link-open');
   open.href = url;
   open.setAttribute('data-lw-tag', 'p2p_link');
   open.target = '_blank';
@@ -6125,7 +6127,7 @@ const fileList = (items, withSave) => {
     li.append(el('span', 'lw-p2p-fname', item.name), el('span', 'lw-p2p-fsize', formatSize(item.size)));
     if (EXECUTABLE.test(item.name)) li.classList.add('lw-p2p-exec');
     if (withSave && item.url) {
-      const link = el('a', 'lw-p2p-save', t('save'));
+      const link = el('a', 'lw-p2p-save', t('save'), 'p2p.save');
       link.href = item.url;
       link.download = item.name;
       li.appendChild(link);
@@ -6190,7 +6192,7 @@ const drawCard = (tr) => {
   };
   const supportLine = () => {
     const line = el('p', 'lw-p2p-support', t('support_lead') + ' ');
-    const a = el('a', '', t('support_cta'));
+    const a = el('a', '', t('support_cta'), 'p2p.support-cta');
     a.href = supportUrl(tr.reason);
     a.target = '_blank';
     a.rel = 'noopener';
@@ -6208,8 +6210,8 @@ const drawCard = (tr) => {
     if (tr.total > safeFor(PLATFORM)) note(t('warn_big_recv'), 'lw-p2p-alert');
     if (tr.away) note(t('peer_away', { name }), 'lw-p2p-alert');
     actions.append(
-      button('lw-p2p-btn', t('accept'), () => acceptOffer(tr)),
-      button('lw-p2p-btn lw-p2p-ghost', t('decline'), () => declineOffer(tr)),
+      button('lw-p2p-btn', t('accept'), () => acceptOffer(tr), 'p2p.accept'),
+      button('lw-p2p-btn lw-p2p-ghost', t('decline'), () => declineOffer(tr), 'p2p.decline'),
     );
   } else if (tr.away || tr.resuming) {
     
@@ -6230,21 +6232,21 @@ const drawCard = (tr) => {
     } else if (IS_TOUCH) {
       note(t('keep_open'), 'lw-p2p-alert');
     }
-    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr)));
+    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr), 'p2p.cancel'));
   } else if (tr.state === 'offer') {
     title(t('waiting', { name }));
     note(summary(tr.count, tr.total));
     if (tr.total > safeFor(tr.peerPlatform)) note(t('warn_big_send'), 'lw-p2p-alert');
-    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr)));
+    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr), 'p2p.cancel'));
   } else if (tr.state === 'connecting') {
     title(t('connecting_peer', { name }));
     note(summary(tr.count, tr.total));
     if (tr.slow) {
       note(t('slow_connect'), 'lw-p2p-alert');
-      if (tr.role === 'send') actions.append(button('lw-p2p-btn', t('send_link_instead'), () => linkInstead(tr)));
+      if (tr.role === 'send') actions.append(button('lw-p2p-btn', t('send_link_instead'), () => linkInstead(tr), 'p2p.send-link-instead'));
       else note(t('ask_for_link', { name }));
     }
-    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr)));
+    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr), 'p2p.cancel'));
   } else if (tr.state === 'transfer' || tr.state === 'finishing') {
     title(t(tr.role === 'send' ? 'sending' : 'receiving', { name }));
     note(summary(tr.count, tr.total));
@@ -6255,7 +6257,7 @@ const drawCard = (tr) => {
     card.append(track, pct);
     tr.ui = { fill, pct };
     if (IS_TOUCH) note(t('keep_open'), 'lw-p2p-alert');
-    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr)));
+    actions.append(button('lw-p2p-btn lw-p2p-ghost', t('cancel'), () => cancelTransfer(tr), 'p2p.cancel'));
   } else if (tr.state === 'done' && tr.role === 'send') {
     title(t('sent_done', { name }));
     note(summary(tr.count, tr.total));
@@ -6273,7 +6275,7 @@ const drawCard = (tr) => {
     if (items.length > 1 && !IS_IOS) {
       actions.append(button('lw-p2p-btn', t('save_all'), () => {
         card.querySelectorAll('a.lw-p2p-save').forEach((link, i) => setTimeout(() => link.click(), i * 400));
-      }));
+      }, 'p2p.save-all'));
     }
     closeX();
     linkCta('later_keep_cta', t('later_keep') + ' ' + t('later_ttl'), () => uploadAsLink(tr.received, 'keep', tr));
@@ -6306,7 +6308,7 @@ const drawCard = (tr) => {
         ga('p2p_retry', { reason: reason || '' });
         closeCard(tr);
         sendFiles(peer, tr.files);
-      }));
+      }, 'p2p.try-again'));
     }
     if (tr.role === 'send') {
       if (noPath && peer) note(t('fail_connect_link', { name }));
@@ -6429,7 +6431,7 @@ const pairView = (() => {
     input.maxLength = 7;
     input.placeholder = t('pair_placeholder');
     input.setAttribute('aria-label', t('pair_placeholder'));
-    const go = el('button', 'lw-p2p-btn', t('pair_connect'));
+    const go = el('button', 'lw-p2p-btn', t('pair_connect'), 'p2p.pair-connect');
     go.type = 'submit';
     form.append(input, go);
     form.addEventListener('submit', (e) => { e.preventDefault(); submit(); });
@@ -6457,7 +6459,7 @@ const pairView = (() => {
       ga('p2p_pair_forgotten', { count: pairs.length });
       renderLinked();
       resync();
-    }));
+    }, 'p2p.pair-forget'));
     linkedBox.appendChild(head);
     const list = el('ul', 'lw-p2p-linked-list');
     pairs.slice().reverse().forEach((item) => {
@@ -6472,7 +6474,7 @@ const pairView = (() => {
           ga('p2p_pair_forgotten', { count: 1 });
           renderLinked();
           resync();
-        }),
+        }, 'p2p.pair-forget-one'),
       );
       list.appendChild(li);
     });
@@ -6587,8 +6589,8 @@ const pairAsk = (() => {
     box.appendChild(el('p', 'lw-p2p-note', t('pair_ask_note', { platform: platformLabel(peer && peer.platform) })));
     const actions = el('div', 'lw-p2p-actions');
     actions.append(
-      button('lw-p2p-btn', t('pair_ask_yes'), () => answer(rid, true)),
-      button('lw-p2p-btn lw-p2p-ghost', t('pair_ask_no'), () => answer(rid, false)),
+      button('lw-p2p-btn', t('pair_ask_yes'), () => answer(rid, true), 'p2p.pair-ask-yes'),
+      button('lw-p2p-btn lw-p2p-ghost', t('pair_ask_no'), () => answer(rid, false), 'p2p.pair-ask-no'),
     );
     box.appendChild(actions);
     mount();
