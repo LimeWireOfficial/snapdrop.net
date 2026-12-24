@@ -1512,6 +1512,8 @@ a.lw-p2p-btn { display: inline-block; text-decoration: none; text-align: center;
 	pointer-events: none;
 }
 .lw-p2p-cards > * { pointer-events: auto; flex: none; }
+
+.lw-p2p-cards:empty { display: none; }
 .lw-p2p-card {
 	position: relative;
 	background: #fff;
@@ -1967,6 +1969,10 @@ html.lw-p2p-fx .lw-p2p-alt .or_upload_folder:after { display: none; }
 		padding-bottom: calc(var(--lw-foot-h, 66px) + 8px + min(var(--lw-cards-h, 0px), 50vh));
 	}
 	html.lw-p2p-fx.lw-p2p-carded .lw-p2p-alt { display: none; }
+	
+	html.lw-p2p-fx.lw-p2p-carded .lw-p2p-cards {
+		min-height: calc(min(var(--lw-cards-h, 0px), 50vh) - 20px + var(--lw-cards-pad) * 2);
+	}
 }
 
 @media screen and (max-width: 1239px) and (max-height: 559px) {

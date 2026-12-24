@@ -5133,13 +5133,20 @@ if (FX) {
     }
     
     
+    
+    
+    
+    
+    const CARD_ROOM = 264;
+    let cardsRoom = 0;
     const keepCards = () => {
       const open = cards.childElementCount > 0;
       const root = document.documentElement;
       root.classList.toggle('lw-p2p-carded', open);
       let h = 0;
       for (const c of cards.children) h += c.getBoundingClientRect().height + 10;
-      root.style.setProperty('--lw-cards-h', Math.ceil(h) + 'px');
+      cardsRoom = open ? Math.max(cardsRoom, CARD_ROOM, h) : 0;
+      root.style.setProperty('--lw-cards-h', Math.ceil(cardsRoom) + 'px');
     };
     const cardsWatch = new ResizeObserver(keepCards);
     cardsWatch.observe(cards);
