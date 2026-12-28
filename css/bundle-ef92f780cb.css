@@ -600,3 +600,14 @@ body.blog {
   text-decoration: none;
 }
 .post .post__cta-link:hover { filter: brightness(0.92); }
+
+
+.post__body figure { margin: 1.75rem 0; }
+.post__body figure img { border-radius: 0.4rem; display: block; margin: 0 auto; }
+.post__body figcaption { color: var(--blog-muted); font-size: 0.9rem; margin-top: 0.5rem; text-align: center; }
+.post__body .kg-embed-card { display: flex; flex-direction: column; align-items: center; }
+.post__body .kg-embed-card iframe { aspect-ratio: 16 / 9; border: 0; height: auto; max-width: 100%; width: 100%; }
+.post__body table { border-collapse: collapse; display: block; margin: 1.75rem 0; max-width: 100%; overflow-x: auto; }
+.post__body th, .post__body td { border-bottom: 1px solid var(--blog-line); padding: 0.6rem 0.9rem; text-align: start; vertical-align: top; }
+.post__body blockquote { border-left: 3px solid var(--blog-line); color: var(--blog-muted); margin: 1.5rem 0; padding: 0.25rem 0 0.25rem 1rem; }
+.post__body pre { background: var(--blog-surface); border-radius: 0.4rem; overflow-x: auto; padding: 1rem; }

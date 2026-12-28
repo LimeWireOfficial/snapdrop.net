@@ -4448,14 +4448,10 @@ let HAS_RTC = (() => {
   try { new window.RTCPeerConnection().close(); return true; } catch (e) { return false; }
 })();
 
-
-
-const SUPPORT_LANGS = ['ar', 'bn', 'de', 'es', 'fa', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl',
-  'pt', 'th', 'tr', 'vi', 'zh'];
-const SUPPORT_URL = 'https://limewire.com' + (SUPPORT_LANGS.indexOf(lang) >= 0 ? '/' + lang : '')
-  + '/support?site=snapdrop_net&category=files';
-const supportUrl = (reason) => SUPPORT_URL + '&from='
-  + encodeURIComponent(location.origin + location.pathname + '#nearby-failed-' + (reason || 'unknown'));
+const SUPPORT_LANGS = ['ar', 'bn', 'de', 'es', 'fa', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt', 'ru',
+  'th', 'tr', 'uk', 'vi', 'zh'];
+const SUPPORT_URL = '/' + (SUPPORT_LANGS.indexOf(lang) >= 0 ? lang + '/' : '') + 'support/';
+const supportUrl = () => SUPPORT_URL;
 const SITE_NAME = location.hostname.replace(/^(www|staging)\./, '');
 const PLATFORM_LABEL = { ios: 'iOS', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', chromeos: 'Chromebook' };
 const EXECUTABLE = /\.(exe|msi|msix|appx|bat|cmd|com|scr|pif|cpl|vbs|vbe|js|jse|wsf|wsh|ps1|psm1|hta|jar|apk|xapk|aab|ipa|dmg|pkg|app|sh|command|run|bin|lnk|reg|docm|xlsm|pptm|iso|img)$/i;

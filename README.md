@@ -2,13 +2,13 @@
 
 Source code of the client served at [snapdrop.net](https://snapdrop.net) — exactly the files the site serves, updated automatically on every deploy.
 
-Snapdrop sends files directly between devices with WebRTC. Files picked for a direct transfer travel peer-to-peer and do not pass through our servers. Optional cloud links (for devices that are not online at the same time) are provided by [LimeWire](https://limewire.com).
+Snapdrop sends files directly between devices with WebRTC. Files picked for a direct transfer travel peer-to-peer and do not pass through our servers. Optional share links (when the other device is not online) upload the chosen files to a link service; direct transfers never leave the devices.
 
 ## Origins
 
 snapdrop.net is based on [Snapdrop](https://github.com/SnapDrop/snapdrop) by Robin Linus and contributors, licensed under the GNU General Public License v3.0. This repository is distributed under the same license — see [LICENSE](LICENSE).
 
-Copyright (C) 2025-2026 LimeWire GmbH, and the original Snapdrop authors.
+Copyright (C) 2025-2026 snapdrop.net. Based on Snapdrop © Robin Linus and contributors.
 
 ## Running your own copy
 
@@ -16,4 +16,4 @@ The pairing (signaling) server is not part of this repository and only accepts c
 
 ## Support
 
-Questions and bug reports: [help.limewire.com](https://help.limewire.com). Issues are disabled in this repository.
+Questions: the [support page on snapdrop.net](https://snapdrop.net/support/). Issues are disabled in this repository.
