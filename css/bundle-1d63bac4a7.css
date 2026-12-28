@@ -2819,6 +2819,10 @@ html.lw-p2p-fx .lw-p2p-alt { padding: 10px 12px 10px 16px; row-gap: 4px; }
 	.lw_promo_gs .lw_promo_cta {
 		height: 21px;
 	}
+	
+	.lw_promo_gs .lw_promo_gs_art {
+		display: none;
+	}
 }
 
 
@@ -2847,7 +2851,7 @@ body { overflow-y: visible; }
   html:not(.lw-p2p-fx) .lw-seo { position: absolute; top: 100vh; left: 0; right: 0; }
   .lw-seo-inner { max-width: 44rem; margin: 0 auto; font-size: 15px; line-height: 1.65; text-align: start; }
   .lw-seo section { margin-bottom: 2.25rem; }
-  .lw-seo h1, .lw-seo h2 { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 .6rem; line-height: 1.3; }
+  .lw-seo h2 { font-size: 1.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 .6rem; line-height: 1.3; }
   .lw-seo h3 { font-size: 1rem; font-weight: 600; color: #1a1a1a; margin: 1.15rem 0 .3rem; }
   .lw-seo p { margin: 0 0 .7rem; }
   .lw-seo ol, .lw-seo ul { margin: 0 0 .7rem; padding-left: 1.25rem; }
@@ -2855,14 +2859,15 @@ body { overflow-y: visible; }
   .lw-seo ul { list-style: disc; }
   .lw-seo li { margin-bottom: .35rem; }
   .lw-seo a { color: #1769f1; text-decoration: underline; }
-  .lw-seo-inner > h1, .lw-seo-inner > h2 { margin-top: 2.25rem; }
-  .lw-seo h1 { letter-spacing: -.012em; }
-  .lw-seo-inner > :first-child { margin-top: 0; }
+  .lw-seo-inner > h2 { margin-top: 2.25rem; }
+  .lw-seo-inner > h2:first-child { margin-top: 0; }
   .lw-seo table { border-collapse: collapse; width: 100%; margin: 0 0 .9rem; font-size: 14px; }
   .lw-seo th, .lw-seo td { border: 1px solid #e3e3e3; padding: .45rem .6rem; text-align: start; vertical-align: top; }
   .lw-seo th { background: #f3f3f3; font-weight: 600; }
   .lw-seo .lw-note { font-size: 14px; color: #727272; margin-top: 1.75rem; }
   @media (max-width: 640px) { .lw-seo th, .lw-seo td { padding: .35rem .45rem; overflow-wrap: anywhere; hyphens: auto; } }
+/* inline */
+.lw-seo h1{font-size:1.6rem;font-weight:700;color:#1a1a1a;margin:0 0 .8rem;line-height:1.25;letter-spacing:0}
 /* inline */
 x-noscript { background: #599cfc; color: white; z-index: 2; }  x-noscript a[href="#info"] { color: white; }
 /* inline */

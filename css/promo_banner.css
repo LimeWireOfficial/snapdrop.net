@@ -424,6 +424,10 @@
 	.lw_promo_gs .lw_promo_cta {
 		height: 21px;
 	}
+	
+	.lw_promo_gs .lw_promo_gs_art {
+		display: none;
+	}
 }
 
 
