@@ -28,6 +28,67 @@
 		return (chosen = v);
 	}
 
+	
+
+	var PARTNER_KEY = 'lw_promo_p';
+	var PARTNER_ENDS = Date.parse('2026-12-30T18:00:00Z');
+	var armChosen = null;
+	function arm() {
+		if (armChosen) return armChosen;
+		if (Date.now() >= PARTNER_ENDS) return (armChosen = 'game');
+		var a = null;
+		var forced = /[?&]lw_promo=(gotsms|game)\b/.exec(window.location.search);
+		try { a = forced ? forced[1] : window.localStorage.getItem(PARTNER_KEY); } catch (e) {}
+		if (a !== 'gotsms' && a !== 'game') a = Math.random() < 0.5 ? 'gotsms' : 'game';
+		try { window.localStorage.setItem(PARTNER_KEY, a); } catch (e) {}
+		return (armChosen = a);
+	}
+
+	 
+	function gotsmsUrl() {
+		return 'https://app.gotsms.com/register?utm_source=limewire_1200x148&utm_medium=banner' +
+			'&utm_campaign=media_2026&utm_content=' + SITE + '_top';
+	}
+
+	var GOTSMS = {
+		en: { text: 'Real US numbers for SMS verification, not VoIP.', hi: 'Real US numbers', cta: 'Get a number', ad: 'Sponsored' },
+		es: { text: 'Números reales de EE. UU. para verificar por SMS, no VoIP.', hi: 'Números reales de EE. UU.', cta: 'Obtener número', ad: 'Patrocinado' },
+		de: { text: 'Echte US-Nummern für SMS-Verifizierung, kein VoIP.', hi: 'Echte US-Nummern', cta: 'Nummer holen', ad: 'Gesponsert' },
+		fr: { text: 'De vrais numéros américains pour la vérification SMS, pas de VoIP.', hi: 'vrais numéros américains', cta: 'Obtenir un numéro', ad: 'Sponsorisé' },
+		it: { text: 'Numeri USA reali per la verifica via SMS, non VoIP.', hi: 'Numeri USA reali', cta: 'Ottieni un numero', ad: 'Sponsorizzato' },
+		pt: { text: 'Números reais dos EUA para verificação por SMS, não VoIP.', hi: 'Números reais dos EUA', cta: 'Obter número', ad: 'Patrocinado' },
+		nl: { text: 'Echte Amerikaanse nummers voor sms-verificatie, geen VoIP.', hi: 'Echte Amerikaanse nummers', cta: 'Nummer krijgen', ad: 'Gesponsord' },
+		cs: { text: 'Skutečná americká čísla pro ověření přes SMS, žádné VoIP.', hi: 'Skutečná americká čísla', cta: 'Získat číslo', ad: 'Sponzorováno' },
+		pl: { text: 'Prawdziwe numery z USA do weryfikacji SMS, nie VoIP.', hi: 'Prawdziwe numery z USA', cta: 'Pobierz numer', ad: 'Sponsorowane' },
+		tr: { text: 'SMS doğrulaması için gerçek ABD numaraları, VoIP değil.', hi: 'gerçek ABD numaraları', cta: 'Numara al', ad: 'Sponsorlu' },
+		ar: { text: 'أرقام أمريكية حقيقية للتحقق عبر SMS، ليست VoIP.', hi: 'أرقام أمريكية حقيقية', cta: 'احصل على رقم', ad: 'إعلان ممول' },
+		fa: { text: 'شماره‌های واقعی آمریکا برای تأیید پیامکی، نه VoIP.', hi: 'شماره‌های واقعی آمریکا', cta: 'دریافت شماره', ad: 'حمایت‌شده' },
+		bn: { text: 'এসএমএস যাচাইয়ের জন্য আসল মার্কিন নম্বর, VoIP নয়।', hi: 'আসল মার্কিন নম্বর', cta: 'নম্বর নিন', ad: 'স্পনসর্ড' },
+		hi: { text: 'SMS वेरिफ़िकेशन के लिए असली अमेरिकी नंबर, VoIP नहीं।', hi: 'असली अमेरिकी नंबर', cta: 'नंबर पाएँ', ad: 'प्रायोजित' },
+		id: { text: 'Nomor AS asli untuk verifikasi SMS, bukan VoIP.', hi: 'Nomor AS asli', cta: 'Dapatkan nomor', ad: 'Bersponsor' },
+		ja: { text: 'SMS認証用の本物の米国番号。VoIPではありません。', hi: '本物の米国番号', cta: '番号を取得', ad: 'スポンサー' },
+		ko: { text: 'SMS 인증용 실제 미국 번호, VoIP 아님.', hi: '실제 미국 번호', cta: '번호 받기', ad: '스폰서' },
+		th: { text: 'เบอร์สหรัฐฯ จริงสำหรับยืนยันทาง SMS ไม่ใช่ VoIP', hi: 'เบอร์สหรัฐฯ จริง', cta: 'รับเบอร์', ad: 'ได้รับการสนับสนุน' },
+		vi: { text: 'Số Mỹ thật để xác minh SMS, không phải VoIP.', hi: 'Số Mỹ thật', cta: 'Lấy số', ad: 'Được tài trợ' },
+		zh: { text: '用于短信验证的真实美国号码，非 VoIP。', hi: '真实美国号码', cta: '获取号码', ad: '赞助' },
+		ru: { text: '\u041d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0435 \u043d\u043e\u043c\u0435\u0440\u0430 \u0421\u0428\u0410 \u0434\u043b\u044f SMS-\u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u044f, \u043d\u0435 VoIP.', hi: '\u041d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0435 \u043d\u043e\u043c\u0435\u0440\u0430 \u0421\u0428\u0410', cta: '\u041f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043d\u043e\u043c\u0435\u0440', ad: '\u0420\u0435\u043a\u043b\u0430\u043c\u0430' },
+		uk: { text: '\u0421\u043f\u0440\u0430\u0432\u0436\u043d\u0456 \u043d\u043e\u043c\u0435\u0440\u0438 \u0421\u0428\u0410 \u0434\u043b\u044f SMS-\u043f\u0456\u0434\u0442\u0432\u0435\u0440\u0434\u0436\u0435\u043d\u043d\u044f, \u043d\u0435 VoIP.', hi: '\u0421\u043f\u0440\u0430\u0432\u0436\u043d\u0456 \u043d\u043e\u043c\u0435\u0440\u0438 \u0421\u0428\u0410', cta: '\u041e\u0442\u0440\u0438\u043c\u0430\u0442\u0438 \u043d\u043e\u043c\u0435\u0440', ad: '\u0420\u0435\u043a\u043b\u0430\u043c\u0430' }
+	};
+
+	
+
+	function smsSvg() {
+		return '<svg class="lw_promo_chart lw_promo_gs_art" viewBox="0 0 330 44" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false">' +
+			'<g class="lw_promo_gs_b1"><rect x="8" y="9" width="92" height="26" rx="13" fill="#0E2A1C" stroke="#3DF5A0" stroke-opacity=".45"/>' +
+				'<text x="54" y="26.5" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#3DF5A0">+1 US</text></g>' +
+			'<g class="lw_promo_gs_b2"><rect x="112" y="6" width="128" height="32" rx="10" fill="#10221A" stroke="#ffffff" stroke-opacity=".14"/>' +
+				'<text x="124" y="19" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#8FA79A">SMS · 00:04</text>' +
+				'<text x="124" y="31" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="#EAF6F0" letter-spacing="1.5">482 913</text></g>' +
+			'<g class="lw_promo_gs_b3"><circle cx="262" cy="22" r="11" fill="#3DF5A0"/>' +
+				'<path d="M256.5 22.3l3.6 3.6 7-7.4" fill="none" stroke="#03140C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+			'</svg>';
+	}
+
 	function gameUrl(locale, v) {
 		var path = GAME_LANGS.indexOf(locale) >= 0 ? locale + '/' : '';
 		return GAME + path + '?utm_source=' + UTM_SOURCE +
@@ -333,11 +394,12 @@
 	function track(name, info) {
 		if (typeof window.gtag !== 'function') return;
 
+		var gs = info.variant === 'gotsms';
 		var promotion = {
 			site: SITE,
-			promotion_id: 'whos_the_bot',
-			promotion_name: "Who's the Bot",
-			creative_id: 'wtb_' + info.variant + '_' + info.locale,
+			promotion_id: gs ? 'gotsms_2026_12' : 'whos_the_bot',
+			promotion_name: gs ? 'GotSMS' : "Who's the Bot",
+			creative_id: (gs ? 'gotsms_top_' : 'wtb_' + info.variant + '_') + info.locale,
 			creative_name: 'top_banner_' + info.variant + '_' + info.locale,
 			creative_slot: 'promo_top'
 		};
@@ -386,17 +448,21 @@
 	}
 
 	function build() {
+		var gs = arm() === 'gotsms';
 		var banner = document.createElement('div');
-		banner.className = 'lw_promo';
+		banner.className = gs ? 'lw_promo lw_promo_gs' : 'lw_promo';
 		banner.setAttribute('role', 'region');
-		banner.setAttribute('aria-label', "Who's the Bot?");
+		banner.setAttribute('aria-label', gs ? 'GotSMS' : "Who's the Bot?");
 		banner.innerHTML =
 			'<span class="lw_promo_grid" aria-hidden="true"></span>' +
-			lineupSvg(true) +
+			(gs ? smsSvg() : lineupSvg(true)) +
 			'<span class="lw_promo_scan" aria-hidden="true"></span>' +
 			'<span class="lw_promo_scrim" aria-hidden="true"></span>' +
-			'<a data-track="promo.link" class="lw_promo_link" target="_blank" rel="noopener">' +
-				'<span class="lw_promo_brand" dir="ltr">Who&#8217;s the Bot?</span>' +
+			(gs
+				? '<a data-track="promo.gotsms" class="lw_promo_link" target="_blank" rel="sponsored noopener">' +
+					'<span class="lw_promo_brand" dir="ltr">GotSMS</span>'
+				: '<a data-track="promo.link" class="lw_promo_link" target="_blank" rel="noopener">' +
+					'<span class="lw_promo_brand" dir="ltr">Who&#8217;s the Bot?</span>') +
 				'<span class="lw_promo_live"><i></i>live</span>' +
 				'<span class="lw_promo_text"></span>' +
 				'<span class="lw_promo_spacer"></span>' +
@@ -437,18 +503,23 @@
 
 		function paint(pick) {
 			var locale = pick.locale;
-			var creative = CREATIVES[locale];
-			var v = variant();
+			var creative = gs ? GOTSMS[locale] || GOTSMS.en : CREATIVES[locale];
+			var v = gs ? 'gotsms' : variant();
 			if (!banner.parentNode) return;
 			info = { locale: locale, country: pick.country, source: pick.from, variant: v };
 
-			labelled = gameUrl(locale, v);
-			link.href = labelled.split('?')[0];
+			if (gs) {
+				 
+				link.href = gotsmsUrl();
+			} else {
+				labelled = gameUrl(locale, v);
+				link.href = labelled.split('?')[0];
+			}
 			link.lang = locale;
 			banner.setAttribute('data-variant', v);
-			paintCopy(banner.querySelector('.lw_promo_text'), (v === 'hunt' ? HUNT : BLEND)[locale] || creative);
+			paintCopy(banner.querySelector('.lw_promo_text'), gs ? creative : (v === 'hunt' ? HUNT : BLEND)[locale] || creative);
 			banner.querySelector('.lw_promo_cta_label').textContent = creative.cta;
-			banner.querySelector('.lw_promo_live').lastChild.nodeValue = creative.live;
+			banner.querySelector('.lw_promo_live').lastChild.nodeValue = gs ? creative.ad : creative.live;
 			banner.querySelector('.lw_promo_close').setAttribute('aria-label', CLOSE[locale] || CLOSE.en);
 			 
 			if (getComputedStyle(banner).direction === 'rtl') {
