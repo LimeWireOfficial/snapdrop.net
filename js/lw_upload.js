@@ -206,7 +206,7 @@ const lwSignatureOf = (message) => String(message || '')
 
 
 
-const LW_SENTRY_ENVELOPE = 'https://o4505008135340032.ingest.sentry.io/api/4505114707099648/envelope/?sentry_key=3914d239cc544007a8bc3b33c2e276e7&sentry_version=7&sentry_client=lw.satellite%2F1';
+const LW_SENTRY_ENVELOPE = 'https://o4505008135340032.ingest.sentry.io/api/4505114707099648/envelope/?sentry_key=3914d239cc544007a8bc3b33c2e276e7&sentry_version=7&sentry_client=web%2F1';
 const lwReportFailure = (code, message, reason, stage) => {
   try {
     if (code === 'upload_limit_reached' || typeof fetch !== 'function') { return; }
@@ -248,7 +248,7 @@ const lwReportFailure = (code, message, reason, stage) => {
         : ['satellite-upload-failed', host, reason, kind],
       user: { id: who },
       request: { url: location.origin + location.pathname, headers: { 'User-Agent': navigator.userAgent } },
-      sdk: { name: 'lw.satellite', version: '1' },
+      sdk: { name: 'web', version: '1' },
     };
     const body = [JSON.stringify({ event_id: id, sent_at: new Date().toISOString() }), JSON.stringify({ type: 'event' }), JSON.stringify(event)].join('\n');
     

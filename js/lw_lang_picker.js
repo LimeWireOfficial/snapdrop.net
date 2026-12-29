@@ -42,23 +42,14 @@
     ru: "\u042f\u0437\u044b\u043a",
     uk: "\u041c\u043e\u0432\u0430" };
    
-  var ORDER = {
-    "sharedrop.io": "en id es pt ar tr fr zh de th it pl vi ja bn nl ms ko ur cs hi el sv ro he fa mr ta te fil",
-    "snapdrop.net": "en es id zh ar pt fr th de vi tr it ja pl ko ms nl cs ro el sv fa he hi bn ta ur mr fil te",
-    "sendbig.com": "en zh es it fr pt id ar tr el de nl vi pl ro sv he ja ko cs fa th hi bn mr te",
-    "file.io": "en fr zh es de pt ar tr id pl vi it nl sv ko ro fa ja he cs th el hi ms bn fil mr ur te",
-    "filetransfer.io": "en zh es fr pt id de tr it th pl ar vi ro nl cs ja ko el sv fa he hi bn ms ta mr fil te ur",
-    "easyupload.io": "en zh sv de fr pl pt es ar ro tr ja ko it vi el id nl cs fa th he hi ms bn mr fil",
-    "pdfupload.io": "en zh de es ar pt fr tr it ja el id vi nl pl th fa he ro cs hi ko ms sv"
-  };
+  var ORDER = "en es id zh ar pt fr th de vi tr it ja pl ko ms nl cs ro el sv fa he hi bn ta ur mr fil te";
    
   var KEY = "lw-lang-hint";
 
   
 
   function rankOf() {
-    var host = location.hostname.replace(/^(www|staging)\./, "");
-    var pop = String(ORDER[host] || "").split(" "), rank = {}, n = 0, i;
+    var pop = ORDER.split(" "), rank = {}, n = 0, i;
     var langs = navigator.languages && navigator.languages.length
       ? navigator.languages : [navigator.language || ""];
     for (i = 0; i < langs.length; i++) { var c = base(langs[i]); if (c && !(c in rank)) rank[c] = n++; }

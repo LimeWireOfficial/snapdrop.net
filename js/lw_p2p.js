@@ -4520,7 +4520,7 @@ const ga = (name, params) => {
 
 
 
-const SENTRY_ENVELOPE = 'https://o4505008135340032.ingest.sentry.io/api/4505114707099648/envelope/?sentry_key=3914d239cc544007a8bc3b33c2e276e7&sentry_version=7&sentry_client=lw.satellite%2F1';
+const SENTRY_ENVELOPE = 'https://o4505008135340032.ingest.sentry.io/api/4505114707099648/envelope/?sentry_key=3914d239cc544007a8bc3b33c2e276e7&sentry_version=7&sentry_client=web%2F1';
 const report = (stage, error) => {
   try {
     const rate = typeof window.lwFailureSampleRate === 'number' ? window.lwFailureSampleRate : 0.1;
@@ -4541,7 +4541,7 @@ const report = (stage, error) => {
       fingerprint: ['satellite-p2p', location.host, stage, name],
       user: { id: who },
       request: { url: location.origin + location.pathname, headers: { 'User-Agent': ua } },
-      sdk: { name: 'lw.satellite', version: '1' },
+      sdk: { name: 'web', version: '1' },
     };
     const body = [JSON.stringify({ event_id: id, sent_at: new Date().toISOString() }), JSON.stringify({ type: 'event' }), JSON.stringify(event)].join('\n');
     fetch(SENTRY_ENVELOPE, { method: 'POST', body, keepalive: true, credentials: 'omit' }).catch(() => {});

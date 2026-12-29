@@ -8,14 +8,13 @@
     'copilot.microsoft.com', 'claude.ai', 'chat.deepseek.com', 'chat.mistral.ai', 'grok.com', 'meta.ai', 'you.com',
     'phind.com'];
   var SEARCH = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.[a-z.]+|yandex\.[a-z.]+|ecosia\.org|seznam\.cz|naver\.com|baidu\.com|search\.brave\.com|qwant\.com|startpage\.com)$/;
+  
   var FLAGSHIP = /(^|\.)limewire\.com$/;
-  var CODES = { 'snapdrop.net': 'tlza455s3j', 'sharedrop.io': 'lj66prqm1u', 'file.io': 'pq7i8xx7p2',
-    'filetransfer.io': '48k1433kko', 'easyupload.io': 'cwnprhcil4', 'sendbig.com': 'nvqqvdywex',
-    'posilej.cz': 'brwd7zbmc3', 'pdfupload.io': 'ylxkayjap8' };
+  var CODE = 'tlza455s3j';
+  var COOKIE = false;
   
   
   var UNTAGGED = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:terms|privacy|support|dmca|help|d)(?:\/|$)/;
-  var OWN_SITE = /(^|\.)(sendbig\.com|filetransfer\.io)$/;
 
   function bare(host) { return String(host || '').toLowerCase().replace(/^www\./, ''); }
   function own(host) {
@@ -63,10 +62,7 @@
   var term = origin || 'direct/none';
 
   
-  
-  
-  
-  if (origin && OWN_SITE.test(location.hostname)) {
+  if (origin && COOKIE) {
     document.cookie = KEY + '=' + origin + '; path=/; max-age=' + TTL / 1000 + '; samesite=lax' +
       (location.protocol === 'https:' ? '; secure' : '');
   }
@@ -85,7 +81,7 @@
     q.set('utm_medium', 'satellite');
     q.set('utm_campaign', campaign);
     q.set('utm_content', location.pathname);
-    if (code && CODES[self] && !q.has('referrer')) q.set('referrer', CODES[self]);
+    if (code && CODE && !q.has('referrer')) q.set('referrer', CODE);
   }
 
   
@@ -94,9 +90,8 @@
   function partner(u) {
     var host = bare(u.hostname);
     if (!PARTNER[host] || u.searchParams.has('utm_source')) return false;
-    var self = bare(location.hostname).replace(/^staging\./, '');
     var q = u.searchParams;
-    q.set('utm_source', (self === 'file.io' ? 'fileio' : self.replace(/\.[a-z]+$/, '')) + '_blog');
+    q.set('utm_source', 'snapdrop_blog');
     q.set('utm_medium', 'blog');
     q.set('utm_campaign', PARTNER[host]);
     q.set('utm_content', location.pathname.replace(/\/+$/, '').split('/').pop() || 'home');
@@ -108,7 +103,7 @@
       var u = new URL(href, location.href);
       var q = u.searchParams;
       if (partner(u)) return u.toString();
-      if (!FLAGSHIP.test(u.hostname) || q.has('utm_term')) return href;
+      if (!FLAGSHIP || !FLAGSHIP.test(u.hostname) || q.has('utm_term')) return href;
       if (!q.has('utm_source') && !q.has('referrer')) {
         
         if (!el || UNTAGGED.test(u.pathname)) return href;
@@ -150,7 +145,7 @@
     try {
       var u = new URL(href, location.href);
       
-      if (!FLAGSHIP.test(u.hostname)) return href;
+      if (!FLAGSHIP || !FLAGSHIP.test(u.hostname)) return href;
       if (!u.searchParams.has('utm_source')) label(u, campaign, code);
       if (!u.searchParams.has('utm_term')) u.searchParams.set('utm_term', term);
       return u.toString();
