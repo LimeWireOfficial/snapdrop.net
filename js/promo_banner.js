@@ -30,29 +30,24 @@
 
 	
 
-	var PARTNER_KEY = 'lw_promo_p';
 	var PARTNER_ENDS = Date.parse('2027-01-06T18:00:00Z');
 	var PARTNER_COUNTRIES = ('US CA GB AU NZ IE DE AT CH LI LU NL BE FR MC DK SE NO FI IS ' +
 		'IT ES PT AD SM JP KR SG HK TW MO IL AE SA QA KW BH OM ' +
-		'PL CZ SK SI HU HR GR EE LV LT CY MT').split(' ');
+		'PL CZ SK SI HU HR GR EE LV LT CY MT RO BG ' +
+		'TR GE AM KZ UA RU BY').split(' ');
 	var armChosen = null;
 	function arm() {
 		if (armChosen) return armChosen;
 		if (Date.now() >= PARTNER_ENDS) return (armChosen = 'game');
-		var a = null;
 		var forced = /[?&]lw_promo=(gotsms|game)\b/.exec(window.location.search);
-		if (!forced && PARTNER_COUNTRIES.indexOf(edgeCountry() || storageGet(COUNTRY_KEY) || '') < 0) {
-			return (armChosen = 'game');
-		}
-		try { a = forced ? forced[1] : window.localStorage.getItem(PARTNER_KEY); } catch (e) {}
-		if (a !== 'gotsms' && a !== 'game') a = Math.random() < 0.5 ? 'gotsms' : 'game';
-		try { window.localStorage.setItem(PARTNER_KEY, a); } catch (e) {}
-		return (armChosen = a);
+		if (forced) return (armChosen = forced[1]);
+		return (armChosen = PARTNER_COUNTRIES.indexOf(edgeCountry() || storageGet(COUNTRY_KEY) || '') < 0
+			? 'game' : 'gotsms');
 	}
 
 	 
 	function gotsmsUrl() {
-		return 'https://app.gotsms.com/register?utm_source=limewire_1200x148&utm_medium=banner' +
+		return 'https://app.gotsms.com/register?utm_source=snapdrop.net&utm_medium=banner' +
 			'&utm_campaign=media_2026&utm_content=' + SITE + '_top';
 	}
 
